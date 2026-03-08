@@ -1,0 +1,3427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agentic AI Farmer Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --earth: #2d1f0e;
+  --soil: #4a2f1a;
+  --bark: #6b3f22;
+  --clay: #c4813a;
+  --wheat: #e8c67d;
+  --leaf: #4a7c3f;
+  --sprout: #6db85b;
+  --sage: #a8c8a0;
+  --sky: #c8e6f0;
+  --cream: #faf6ed;
+  --offwhite: #f5f0e8;
+  --accent: #d4600a;
+  --gold: #c9922a;
+  --text-dark: #1a120a;
+  --text-mid: #5a3f28;
+  --text-light: #9b7553;
+  --shadow: rgba(45,31,14,0.15);
+  --glow-green: rgba(74,124,63,0.2);
+  --font-display: 'DM Serif Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--offwhite); }
+::-webkit-scrollbar-thumb { background: var(--clay); border-radius: 3px; }
+
+/* ═══ HEADER ═══ */
+.header {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(250,246,237,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(196,129,58,0.2);
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+
+.logo-area {
+  display: flex; align-items: center; gap: 12px;
+}
+
+.logo-leaf {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, var(--leaf), var(--sprout));
+  border-radius: 50% 50% 50% 10%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  box-shadow: 0 4px 12px var(--glow-green);
+}
+
+.logo-text {
+  display: flex; flex-direction: column;
+}
+
+.logo-name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--earth);
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.logo-tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-light);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.nav {
+  display: flex; align-items: center; gap: 4px;
+}
+
+.nav a {
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-mid);
+  padding: 6px 14px;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.nav a:hover {
+  background: var(--glow-green);
+  color: var(--leaf);
+}
+
+.header-actions {
+  display: flex; align-items: center; gap: 8px;
+}
+
+.icon-btn {
+  position: relative;
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  border: 1px solid rgba(196,129,58,0.3);
+  background: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--text-mid);
+}
+
+.icon-btn:hover {
+  border-color: var(--leaf);
+  background: var(--glow-green);
+  color: var(--leaf);
+  transform: translateY(-1px);
+}
+
+.badge {
+  position: absolute; top: -4px; right: -4px;
+  width: 16px; height: 16px;
+  background: var(--accent);
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono);
+}
+
+.lang-select {
+  appearance: none;
+  background: white;
+  border: 1px solid rgba(196,129,58,0.3);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-mid);
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+/* ═══ HERO ═══ */
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1a2e14 0%, #2d4a20 35%, #1f3a1a 70%, #2d1f0e 100%);
+}
+
+.hero-bg-pattern {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(74,124,63,0.25) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(196,129,58,0.15) 0%, transparent 40%),
+    radial-gradient(circle at 60% 60%, rgba(109,184,91,0.1) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 80px 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  width: 100%;
+}
+
+.hero-left { display: flex; flex-direction: column; gap: 28px; }
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(109,184,91,0.15);
+  border: 1px solid rgba(109,184,91,0.3);
+  border-radius: 100px;
+  padding: 6px 14px;
+  width: fit-content;
+}
+
+.hero-eyebrow span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+.hero-dot {
+  width: 6px; height: 6px;
+  background: var(--sprout);
+  border-radius: 50%;
+  animation: blink 2s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 5vw, 64px);
+  color: white;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.hero-title .accent-word {
+  color: var(--wheat);
+  font-style: italic;
+}
+
+.hero-title .green-word {
+  color: var(--sprout);
+}
+
+.hero-desc {
+  font-size: 16px;
+  color: rgba(168,200,160,0.9);
+  line-height: 1.75;
+  max-width: 460px;
+}
+
+.hero-actions {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: linear-gradient(135deg, var(--leaf), var(--sprout));
+  color: white;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s;
+  box-shadow: 0 6px 24px rgba(74,124,63,0.4);
+  letter-spacing: 0.01em;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 32px rgba(74,124,63,0.5);
+}
+
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.85);
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid rgba(255,255,255,0.15);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.14);
+  transform: translateY(-2px);
+}
+
+.hero-stats {
+  display: flex; gap: 32px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.hero-stat span:first-child {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--wheat);
+}
+
+.hero-stat span:last-child {
+  font-size: 12px;
+  color: var(--sage);
+  font-family: var(--font-mono);
+}
+
+.hero-right {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.hero-card {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 24px;
+  animation: float 6s ease-in-out infinite;
+  transition: all 0.3s;
+}
+
+.hero-card:hover {
+  background: rgba(255,255,255,0.1);
+  transform: translateY(-4px) !important;
+}
+
+.hero-card:nth-child(1) { animation-delay: 0s; }
+.hero-card:nth-child(2) { animation-delay: 1.5s; margin-top: 24px; }
+.hero-card:nth-child(3) { animation-delay: 3s; margin-top: -24px; }
+.hero-card:nth-child(4) { animation-delay: 4.5s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.card-emoji { font-size: 28px; margin-bottom: 10px; display: block; }
+
+.card-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--sage);
+  margin-bottom: 4px;
+}
+
+.card-value {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: white;
+}
+
+.card-sub {
+  font-size: 11px;
+  color: rgba(168,200,160,0.7);
+  margin-top: 4px;
+}
+
+.card-bar {
+  margin-top: 12px;
+  height: 4px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.card-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--leaf), var(--sprout));
+  animation: fill-bar 2s ease forwards;
+}
+
+@keyframes fill-bar {
+  from { width: 0; }
+}
+
+/* ═══ SEARCH SECTION ═══ */
+.search-wrap {
+  background: white;
+  border-bottom: 1px solid rgba(196,129,58,0.15);
+  padding: 20px 60px;
+}
+
+.search-box {
+  max-width: 700px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  padding: 14px 52px 14px 20px;
+  background: var(--offwhite);
+  border: 2px solid rgba(196,129,58,0.2);
+  border-radius: 14px;
+  font-size: 14px;
+  font-family: var(--font-body);
+  color: var(--text-dark);
+  outline: none;
+  transition: all 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--leaf);
+  background: white;
+  box-shadow: 0 0 0 4px var(--glow-green);
+}
+
+.search-mic {
+  position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer;
+  font-size: 18px; color: var(--text-light);
+  transition: all 0.2s;
+}
+
+.search-mic:hover { color: var(--leaf); }
+
+.search-results {
+  position: absolute; top: calc(100% + 8px);
+  left: 0; right: 0;
+  background: white;
+  border: 1px solid rgba(196,129,58,0.2);
+  border-radius: 14px;
+  box-shadow: 0 16px 40px var(--shadow);
+  z-index: 100;
+  max-height: 320px;
+  overflow-y: auto;
+  display: none;
+}
+
+.search-result-item {
+  display: flex; gap: 12px; align-items: center;
+  padding: 12px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(196,129,58,0.08);
+  transition: background 0.15s;
+}
+
+.search-result-item:hover { background: var(--offwhite); }
+.search-result-item:last-child { border-bottom: none; }
+
+.sri-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: var(--glow-green);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.sri-name { font-weight: 600; font-size: 13px; color: var(--text-dark); }
+.sri-desc { font-size: 11px; color: var(--text-light); }
+.sri-badge {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--leaf);
+  background: var(--glow-green);
+  padding: 2px 8px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+/* ═══ DASHBOARD CARDS ═══ */
+.section {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 60px 60px;
+}
+
+.section-header {
+  margin-bottom: 36px;
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-light);
+  margin-bottom: 6px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 36px);
+  color: var(--earth);
+  letter-spacing: -0.02em;
+}
+
+.section-title em { color: var(--leaf); font-style: normal; }
+
+.alert-box {
+  background: linear-gradient(135deg, #fffbeb, #fef3c7);
+  border: 1px solid rgba(196,129,58,0.3);
+  border-left: 4px solid var(--clay);
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin: 0 60px 40px;
+  font-size: 15px;
+  color: var(--soil);
+  display: none;
+  animation: slide-down 0.3s ease;
+}
+
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.dash-card {
+  background: white;
+  border: 1px solid rgba(196,129,58,0.12);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 2px 12px var(--shadow);
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.dash-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: 20px 20px 0 0;
+}
+
+.dash-card.weather::before { background: linear-gradient(90deg, #60a5fa, #93c5fd); }
+.dash-card.soil::before { background: linear-gradient(90deg, var(--clay), var(--wheat)); }
+.dash-card.plan::before { background: linear-gradient(90deg, var(--leaf), var(--sprout)); }
+.dash-card.alerts::before { background: linear-gradient(90deg, #f87171, #fca5a5); }
+
+.dash-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px var(--shadow);
+  border-color: rgba(74,124,63,0.2);
+}
+
+.dash-card-icon {
+  font-size: 28px; margin-bottom: 12px; display: block;
+}
+
+.dash-card-title {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-light);
+  margin-bottom: 10px;
+}
+
+.dash-card h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--earth);
+  margin-bottom: 12px;
+}
+
+.dash-card p, .dash-card li {
+  font-size: 13px;
+  color: var(--text-mid);
+  margin-bottom: 4px;
+}
+
+.dash-card ul { list-style: none; }
+.dash-card li { padding: 5px 0; border-bottom: 1px solid rgba(196,129,58,0.08); }
+.dash-card li:last-child { border-bottom: none; }
+.dash-card li::before { content: '→ '; color: var(--leaf); font-size: 11px; }
+
+.alert-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  margin: 4px 0;
+  display: block;
+}
+
+.alert-tag.rain { background: #dbeafe; color: #1d4ed8; }
+.alert-tag.pest { background: #fee2e2; color: #b91c1c; }
+
+.temp-display {
+  font-family: var(--font-display);
+  font-size: 36px;
+  color: var(--earth);
+  margin: 8px 0;
+}
+
+.temp-sub { font-size: 12px; color: var(--text-light); }
+
+.get-alerts-btn {
+  margin: 0 60px 0;
+  display: flex; justify-content: center;
+  padding-bottom: 0;
+}
+
+.get-alerts-btn button {
+  background: linear-gradient(135deg, var(--accent), var(--clay));
+  color: white;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: all 0.3s;
+  box-shadow: 0 6px 20px rgba(212,96,10,0.3);
+}
+
+.get-alerts-btn button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(212,96,10,0.4);
+}
+
+/* ═══ SEPARATOR ═══ */
+.section-divider {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+.divider-line {
+  border: none;
+  border-top: 1px solid rgba(196,129,58,0.15);
+  margin: 0;
+}
+
+/* ═══ EQUIPMENT RENTAL ═══ */
+.filter-row {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.filter-btn {
+  padding: 8px 18px;
+  border-radius: 100px;
+  border: 1.5px solid rgba(196,129,58,0.25);
+  background: white;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-mid);
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: all 0.2s;
+  letter-spacing: 0.01em;
+}
+
+.filter-btn:hover, .filter-btn.active {
+  background: var(--leaf);
+  border-color: var(--leaf);
+  color: white;
+  box-shadow: 0 4px 12px var(--glow-green);
+}
+
+.equipment-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.eq-card {
+  background: white;
+  border: 1px solid rgba(196,129,58,0.12);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.3s;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.eq-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 36px var(--shadow);
+  border-color: rgba(74,124,63,0.2);
+}
+
+.eq-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+.eq-body { padding: 18px; }
+
+.eq-category {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-light);
+  margin-bottom: 4px;
+}
+
+.eq-name {
+  font-family: var(--font-display);
+  font-size: 17px;
+  color: var(--earth);
+  margin-bottom: 4px;
+}
+
+.eq-desc { font-size: 12px; color: var(--text-light); margin-bottom: 12px; }
+
+.eq-footer {
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.eq-price {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--leaf);
+}
+
+.avail-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--sprout);
+  box-shadow: 0 0 6px var(--sprout);
+}
+
+.book-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px;
+  background: var(--offwhite);
+  border: 1.5px solid rgba(196,129,58,0.2);
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-mid);
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: all 0.2s;
+}
+
+.book-btn:hover {
+  background: var(--leaf);
+  border-color: var(--leaf);
+  color: white;
+}
+
+/* ═══ SHOP ═══ */
+.shop-section {
+  background: linear-gradient(180deg, var(--offwhite) 0%, white 100%);
+  padding: 0;
+}
+
+.product-tabs {
+  display: flex; gap: 4px;
+  margin-bottom: 28px;
+  background: var(--offwhite);
+  border-radius: 12px;
+  padding: 4px;
+  width: fit-content;
+}
+
+.product-tab {
+  padding: 8px 20px;
+  border-radius: 9px;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-mid);
+  cursor: pointer;
+  font-family: var(--font-body);
+  background: transparent;
+  transition: all 0.2s;
+}
+
+.product-tab.active {
+  background: white;
+  color: var(--earth);
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.prod-card {
+  background: white;
+  border: 1px solid rgba(196,129,58,0.12);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.3s;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.prod-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 32px var(--shadow);
+}
+
+.prod-img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.prod-body { padding: 16px; }
+
+.prod-type {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-light);
+  margin-bottom: 4px;
+}
+
+.prod-name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--earth);
+  margin-bottom: 3px;
+}
+
+.prod-desc { font-size: 11px; color: var(--text-light); margin-bottom: 10px; }
+
+.prod-price-row {
+  display: flex; align-items: baseline; gap: 6px; margin-bottom: 6px;
+}
+
+.prod-price {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--earth);
+}
+
+.prod-unit { font-size: 11px; color: var(--text-light); }
+
+.prod-rating {
+  font-size: 11px;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.add-cart-btn {
+  width: 100%;
+  padding: 10px;
+  background: linear-gradient(135deg, var(--earth), var(--soil));
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: all 0.2s;
+}
+
+.add-cart-btn:hover {
+  background: linear-gradient(135deg, var(--leaf), var(--sprout));
+  transform: scale(1.02);
+}
+
+/* ═══ GOVERNMENT SCHEMES ═══ */
+.schemes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.scheme-card {
+  background: white;
+  border: 1px solid rgba(196,129,58,0.12);
+  border-radius: 20px;
+  padding: 28px;
+  transition: all 0.3s;
+  box-shadow: 0 2px 8px var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.scheme-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--leaf), var(--sprout));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+
+.scheme-card:hover::after { transform: scaleX(1); }
+
+.scheme-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px var(--shadow);
+  border-color: rgba(74,124,63,0.25);
+}
+
+.scheme-icon-wrap {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--glow-green), rgba(74,124,63,0.1));
+  border: 1px solid rgba(74,124,63,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+.scheme-name {
+  font-family: var(--font-display);
+  font-size: 17px;
+  color: var(--earth);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.scheme-desc { font-size: 13px; color: var(--text-mid); margin-bottom: 16px; line-height: 1.6; }
+
+.scheme-details { margin-bottom: 16px; }
+
+.scheme-detail {
+  display: flex; gap: 8px;
+  font-size: 12px;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(196,129,58,0.08);
+}
+
+.scheme-detail:last-child { border-bottom: none; }
+.scheme-detail-key { color: var(--text-light); min-width: 80px; }
+.scheme-detail-val { color: var(--text-dark); font-weight: 500; }
+
+.apply-btn {
+  width: 100%;
+  padding: 11px;
+  background: var(--offwhite);
+  border: 1.5px solid rgba(74,124,63,0.25);
+  border-radius: 10px;
+  color: var(--leaf);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: all 0.2s;
+}
+
+.apply-btn:hover {
+  background: var(--leaf);
+  border-color: var(--leaf);
+  color: white;
+}
+
+/* ═══ MODALS ═══ */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(26,18,10,0.6);
+  z-index: 500;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+}
+
+.modal-backdrop.open { display: flex; }
+
+.modal-box {
+  background: white;
+  border-radius: 24px;
+  width: 420px;
+  max-width: 95vw;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 32px 80px rgba(26,18,10,0.3);
+  animation: modal-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modal-pop {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modal-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 24px 24px 0;
+}
+
+.modal-head h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--earth);
+}
+
+.modal-close {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: var(--offwhite);
+  color: var(--text-mid);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+
+.modal-close:hover { background: #fee2e2; color: #b91c1c; }
+
+.modal-body { padding: 20px 24px 24px; }
+
+/* Cart Items */
+.cart-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(196,129,58,0.1);
+}
+
+.cart-item:last-child { border-bottom: none; }
+.cart-item-name { font-weight: 600; font-size: 14px; color: var(--earth); }
+.cart-item-price { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+.remove-btn {
+  padding: 5px 10px;
+  border: 1px solid #fee2e2;
+  background: #fff5f5;
+  color: #ef4444;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: all 0.2s;
+}
+
+.remove-btn:hover { background: #fecaca; }
+
+.cart-total {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 2px solid var(--offwhite);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cart-total-amt {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--earth);
+}
+
+.checkout-btn {
+  padding: 12px 24px;
+  background: linear-gradient(135deg, var(--leaf), var(--sprout));
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: all 0.2s;
+}
+
+.checkout-btn:hover {
+  transform: scale(1.04);
+  box-shadow: 0 6px 16px var(--glow-green);
+}
+
+/* Voice */
+.voice-center {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.mic-ring {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--leaf), var(--sprout));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+  margin: 0 auto 16px;
+  box-shadow: 0 0 0 0 rgba(74,124,63,0.4);
+  animation: mic-pulse 2s infinite;
+}
+
+@keyframes mic-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(74,124,63,0.4); }
+  70% { box-shadow: 0 0 0 16px rgba(74,124,63,0); }
+  100% { box-shadow: 0 0 0 0 rgba(74,124,63,0); }
+}
+
+.voice-status-text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-light);
+  margin-bottom: 20px;
+}
+
+.voice-commands {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.cmd-btn {
+  padding: 10px;
+  border: 1px solid rgba(196,129,58,0.2);
+  background: var(--offwhite);
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-mid);
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: all 0.2s;
+}
+
+.cmd-btn:hover { background: var(--glow-green); border-color: var(--leaf); color: var(--leaf); }
+
+/* Booking */
+.booking-item {
+  background: var(--offwhite);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+  display: flex; align-items: center; gap: 12px;
+}
+
+.booking-icon { font-size: 24px; }
+.booking-name { font-weight: 600; font-size: 14px; color: var(--earth); }
+.booking-date { font-size: 12px; color: var(--text-light); }
+
+/* ═══ FOOTER ═══ */
+.footer {
+  background: linear-gradient(135deg, var(--earth), var(--soil));
+  color: rgba(255,255,255,0.7);
+  padding: 48px 60px;
+  margin-top: 80px;
+}
+
+.footer-inner {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--wheat);
+  margin-bottom: 6px;
+}
+
+.footer-desc { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+.footer-links { display: flex; gap: 24px; }
+.footer-links a {
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--wheat); }
+
+/* ═══ TOAST ═══ */
+.toast {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  z-index: 1000;
+  background: var(--earth);
+  color: white;
+  padding: 14px 20px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 8px 32px rgba(26,18,10,0.3);
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex; align-items: center; gap: 10px;
+  max-width: 320px;
+}
+
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.success { background: var(--leaf); }
+.toast.error { background: #ef4444; }
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 900px) {
+  .hero-content { grid-template-columns: 1fr; gap: 40px; padding: 60px 24px; }
+  .hero-right { display: none; }
+  .dashboard-grid { grid-template-columns: 1fr 1fr; }
+  .section { padding: 48px 24px; }
+  .search-wrap { padding: 16px 24px; }
+  .alert-box { margin: 0 24px 24px; }
+  .get-alerts-btn { margin: 0 24px; }
+  .header { padding: 0 20px; }
+  .nav { display: none; }
+  .footer { padding: 32px 24px; }
+  .footer-inner { flex-direction: column; gap: 24px; }
+  .footer-links { flex-wrap: wrap; }
+}
+
+@media (max-width: 600px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+}
+
+/* ═══════════════════════════════════════════
+   FEATURE 5 — ENHANCED VOICE ASSISTANT
+═══════════════════════════════════════════ */
+.voice-section {
+  background: linear-gradient(180deg, var(--offwhite) 0%, var(--cream) 100%);
+}
+
+.voice-hero-card {
+  background: linear-gradient(135deg, #1a2e14 0%, #2d4a20 50%, #1f3a1a 100%);
+  border-radius: 24px;
+  padding: 44px 40px;
+  color: white;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.voice-hero-card::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 280px; height: 280px;
+  background: radial-gradient(circle, rgba(109,184,91,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.voice-hero-card::after {
+  content: '🎤';
+  position: absolute;
+  right: 40px; bottom: 20px;
+  font-size: 100px;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.voice-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 40px;
+  align-items: flex-start;
+  position: relative; z-index: 1;
+}
+
+.voice-mic-col { text-align: center; }
+
+.voice-mic-btn {
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, var(--clay), var(--wheat));
+  font-size: 2.6rem;
+  cursor: pointer;
+  transition: all 0.25s;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 12px;
+  box-shadow: 0 8px 28px rgba(196,129,58,0.4), 0 0 0 0 rgba(196,129,58,0.3);
+}
+
+.voice-mic-btn:hover { transform: scale(1.06); }
+
+.voice-mic-btn.listening {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  animation: voice-pulse 1.2s infinite;
+  box-shadow: 0 8px 28px rgba(239,68,68,0.5), 0 0 0 0 rgba(239,68,68,0.4);
+}
+
+@keyframes voice-pulse {
+  0%   { box-shadow: 0 8px 28px rgba(239,68,68,0.5), 0 0 0 0 rgba(239,68,68,0.4); }
+  70%  { box-shadow: 0 8px 28px rgba(239,68,68,0.5), 0 0 0 22px rgba(239,68,68,0); }
+  100% { box-shadow: 0 8px 28px rgba(239,68,68,0.5), 0 0 0 0 rgba(239,68,68,0); }
+}
+
+.voice-mic-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(200,230,240,0.7);
+}
+
+.voice-info-col h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: white;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.voice-info-col p {
+  font-size: 14px;
+  color: rgba(168,200,160,0.85);
+  line-height: 1.7;
+  margin-bottom: 20px;
+  max-width: 420px;
+}
+
+.quick-questions {
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+
+.quick-q-btn {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.85);
+  padding: 7px 14px;
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.quick-q-btn:hover {
+  background: rgba(255,255,255,0.2);
+  transform: translateY(-1px);
+  border-color: rgba(255,255,255,0.35);
+}
+
+.voice-answer-bubble {
+  background: rgba(255,255,255,0.09);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px;
+  padding: 16px 20px;
+  margin-top: 20px;
+  position: relative; z-index: 1;
+  display: none;
+  animation: fadeSlideIn 0.3s ease;
+}
+
+.voice-answer-bubble.show { display: block; }
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.vab-q {
+  font-size: 11px;
+  color: rgba(200,230,240,0.6);
+  font-family: var(--font-mono);
+  margin-bottom: 6px;
+}
+
+.vab-q-text {
+  font-size: 14px;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 10px;
+  font-style: italic;
+}
+
+.vab-a-text {
+  font-size: 15px;
+  color: white;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* Voice text input row */
+.voice-input-wrap {
+  display: flex; gap: 10px;
+  margin-bottom: 24px;
+}
+
+.voice-text-input {
+  flex: 1;
+  padding: 13px 18px;
+  background: white;
+  border: 1.5px solid rgba(196,129,58,0.2);
+  border-radius: 12px;
+  font-size: 14px;
+  font-family: var(--font-body);
+  color: var(--text-dark);
+  outline: none;
+  transition: all 0.2s;
+}
+
+.voice-text-input:focus {
+  border-color: var(--leaf);
+  box-shadow: 0 0 0 4px var(--glow-green);
+}
+
+.voice-send-btn {
+  padding: 13px 24px;
+  background: linear-gradient(135deg, var(--leaf), var(--sprout));
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.voice-send-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px var(--glow-green);
+}
+
+/* Conversation history */
+.qa-history-wrap {
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.qa-entry {
+  padding: 13px 16px;
+  border-radius: 14px;
+  margin-bottom: 10px;
+  animation: fadeSlideIn 0.3s ease;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.qa-entry.user-entry {
+  background: rgba(74,124,63,0.08);
+  border: 1px solid rgba(74,124,63,0.15);
+  border-left: 3px solid var(--leaf);
+}
+
+.qa-entry.bot-entry {
+  background: rgba(200,230,240,0.25);
+  border: 1px solid rgba(196,129,58,0.1);
+  border-left: 3px solid var(--clay);
+}
+
+.qa-entry-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-light);
+  margin-bottom: 5px;
+}
+
+.qa-entry.user-entry .qa-entry-label { color: var(--leaf); }
+.qa-entry.bot-entry .qa-entry-label { color: var(--clay); }
+
+.typing-dots {
+  display: inline-flex; gap: 4px; align-items: center; padding: 2px 0;
+}
+
+.typing-dots span {
+  width: 6px; height: 6px;
+  background: var(--text-light);
+  border-radius: 50%;
+  animation: tdot 1.2s infinite;
+}
+
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes tdot {
+  0%,80%,100% { transform: translateY(0); opacity:0.5; }
+  40% { transform: translateY(-7px); opacity:1; }
+}
+
+/* ═══════════════════════════════════════════
+   FEATURE 6 — EXPENSE & PROFIT TRACKER
+═══════════════════════════════════════════ */
+.tracker-section {
+  background: linear-gradient(180deg, white 0%, var(--offwhite) 100%);
+}
+
+.tracker-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.t-stat {
+  background: white;
+  border: 1px solid rgba(196,129,58,0.12);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 2px 12px var(--shadow);
+  text-align: center;
+  transition: all 0.3s;
+  position: relative; overflow: hidden;
+}
+
+.t-stat::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px; border-radius: 20px 20px 0 0;
+}
+
+.t-stat.income::before  { background: linear-gradient(90deg, var(--leaf), var(--sprout)); }
+.t-stat.expense::before { background: linear-gradient(90deg, #ef4444, #fca5a5); }
+.t-stat.profit::before  { background: linear-gradient(90deg, #60a5fa, #93c5fd); }
+.t-stat.predict::before { background: linear-gradient(90deg, var(--clay), var(--wheat)); }
+
+.t-stat:hover { transform: translateY(-3px); box-shadow: 0 10px 28px var(--shadow); }
+
+.t-stat-icon { font-size: 26px; margin-bottom: 8px; display: block; }
+
+.t-stat-val {
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--earth);
+  margin-bottom: 4px;
+}
+
+.t-stat.income .t-stat-val  { color: var(--leaf); }
+.t-stat.expense .t-stat-val { color: #ef4444; }
+.t-stat.profit .t-stat-val  { color: #1d4ed8; }
+.t-stat.predict .t-stat-val { color: var(--bark); }
+
+.t-stat-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-light);
+}
+
+/* Tracker tabs */
+.tracker-tab-row {
+  display: flex; gap: 4px;
+  background: var(--offwhite);
+  border-radius: 14px;
+  padding: 4px;
+  width: fit-content;
+  margin-bottom: 28px;
+}
+
+.t-tab {
+  padding: 9px 20px;
+  border-radius: 11px;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-mid);
+  cursor: pointer;
+  background: transparent;
+  transition: all 0.2s;
+}
+
+.t-tab.active {
+  background: white;
+  color: var(--earth);
+  box-shadow: 0 2px 10px var(--shadow);
+}
+
+.t-tab-content { display: none; }
+.t-tab-content.active { display: block; animation: fadeSlideIn 0.25s ease; }
+
+/* Tracker form */
+.tracker-card {
+  background: white;
+  border: 1px solid rgba(196,129,58,0.12);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 2px 12px var(--shadow);
+  margin-bottom: 20px;
+}
+
+.tracker-card-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--earth);
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+
+.t-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.t-form-group {
+  display: flex; flex-direction: column; gap: 6px;
+}
+
+.t-form-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-light);
+}
+
+.t-form-input, .t-form-select {
+  padding: 11px 14px;
+  border: 1.5px solid rgba(196,129,58,0.2);
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-dark);
+  background: var(--offwhite);
+  outline: none;
+  transition: all 0.2s;
+}
+
+.t-form-input:focus, .t-form-select:focus {
+  border-color: var(--leaf);
+  background: white;
+  box-shadow: 0 0 0 3px var(--glow-green);
+}
+
+.t-add-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 13px;
+  background: linear-gradient(135deg, var(--leaf), var(--sprout));
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 16px var(--glow-green);
+}
+
+.t-add-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--glow-green);
+}
+
+/* Entries table */
+.t-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.t-table th {
+  background: var(--offwhite);
+  color: var(--text-light);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 2px solid rgba(196,129,58,0.15);
+}
+
+.t-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid rgba(196,129,58,0.08);
+  color: var(--text-mid);
+}
+
+.t-table tr:last-child td { border-bottom: none; }
+.t-table tr:hover td { background: var(--offwhite); }
+
+.t-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+}
+
+.t-badge.income  { background: rgba(74,124,63,0.1); color: var(--leaf); }
+.t-badge.expense { background: rgba(239,68,68,0.1); color: #dc2626; }
+
+.t-del-btn {
+  background: none; border: none;
+  cursor: pointer; color: #ef4444;
+  font-size: 14px; padding: 0 4px;
+  transition: transform 0.2s;
+}
+
+.t-del-btn:hover { transform: scale(1.2); }
+
+/* Bar chart */
+.bar-chart-wrap {
+  display: flex; gap: 8px; align-items: flex-end;
+  height: 160px; padding: 8px 0 0;
+}
+
+.bc-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+
+.bc-bar {
+  width: 100%; border-radius: 6px 6px 0 0;
+  min-height: 4px; transition: height 0.6s cubic-bezier(.34,1.56,.64,1);
+}
+
+.bc-bar.income-bar { background: linear-gradient(to top, var(--leaf), var(--sprout)); }
+.bc-bar.expense-bar { background: linear-gradient(to top, #ef4444, #fca5a5); }
+
+.bc-label {
+  font-family: var(--font-mono);
+  font-size: 9px; color: var(--text-light);
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+
+.bc-value { font-size: 9px; color: var(--text-light); }
+
+.chart-legend-row {
+  display: flex; gap: 20px; margin-top: 12px;
+  padding-top: 12px; border-top: 1px solid rgba(196,129,58,0.1);
+}
+
+.cl-item { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text-mid); }
+.cl-dot { width: 12px; height: 12px; border-radius: 3px; }
+
+/* Category bars */
+.cat-row { margin-bottom: 14px; }
+.cat-row-meta {
+  display: flex; justify-content: space-between;
+  font-size: 13px; margin-bottom: 5px;
+  color: var(--text-mid);
+}
+
+.cat-row-meta strong { color: var(--earth); font-weight: 600; }
+.cat-bar-outer { background: var(--offwhite); border-radius: 6px; height: 10px; overflow: hidden; }
+.cat-bar-fill { height: 100%; background: linear-gradient(90deg, var(--leaf), var(--sprout)); border-radius: 6px; transition: width 0.8s ease; }
+
+/* AI Report */
+.ai-report-card {
+  background: linear-gradient(135deg, rgba(74,124,63,0.05), rgba(109,184,91,0.03));
+  border: 1.5px solid rgba(74,124,63,0.2);
+  border-radius: 20px;
+  padding: 24px 28px;
+}
+
+.air-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--earth);
+  margin-bottom: 18px;
+  display: flex; align-items: center; gap: 10px;
+}
+
+.air-line {
+  display: flex; align-items: flex-start; gap: 12px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-mid);
+}
+
+.air-dot { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+
+.profit-meter-outer {
+  background: var(--offwhite);
+  border-radius: 8px; height: 20px; overflow: hidden;
+  margin: 12px 0 6px;
+}
+
+.profit-meter-fill {
+  height: 100%;
+  border-radius: 8px;
+  display: flex; align-items: center; padding-left: 10px;
+  color: white; font-size: 11px; font-weight: 700;
+  font-family: var(--font-mono);
+  transition: width 1s cubic-bezier(.34,1.56,.64,1);
+}
+
+/* Empty states */
+.t-empty {
+  text-align: center; padding: 48px 20px;
+  color: var(--text-light);
+}
+
+.t-empty .t-empty-icon { font-size: 3rem; margin-bottom: 12px; display: block; }
+.t-empty p { font-size: 14px; }
+
+@media (max-width: 900px) {
+  .tracker-stat-grid { grid-template-columns: 1fr 1fr; }
+  .voice-grid { grid-template-columns: 1fr; }
+  .voice-mic-col { display: flex; align-items: center; gap: 16px; }
+  .voice-hero-card { padding: 28px 22px; }
+  .t-form-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .tracker-stat-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tracker-tab-row { width: 100%; }
+  .t-tab { flex: 1; font-size: 11px; padding: 8px 10px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header class="header">
+  <div class="logo-area">
+    <div class="logo-leaf">🌿</div>
+    <div class="logo-text">
+      <span class="logo-name">Agentic AI Farmer</span>
+      <span class="logo-tag">Intelligent Agricultural Assistant</span>
+    </div>
+  </div>
+  <nav class="nav">
+    <a href="#dashboard">Dashboard</a>
+    <a href="#equipment">Equipment</a>
+    <a href="#shop">Shop</a>
+    <a href="#schemes">Schemes</a>
+    <a href="#voice-assistant">🎤 Voice AI</a>
+    <a href="#expense-tracker">📈 Tracker</a>
+  </nav>
+  <div class="header-actions">
+    <button class="icon-btn" onclick="toggleVoice()" title="Voice Assistant">🎤</button>
+    <button class="icon-btn" onclick="toggleCart()" title="Cart">
+      🛒 <span class="badge" id="cart-count" style="display:none;">0</span>
+    </button>
+    <button class="icon-btn" onclick="toggleBookings()" title="Bookings">
+      📅 <span class="badge" id="bookings-count" style="display:none;">0</span>
+    </button>
+
+    <select class="lang-select" onchange="changeLanguage(this.value)">
+      <option value="en">🇬🇧 English</option>
+      <option value="hi">🇮🇳 हिंदी</option>
+      <option value="mr">🇮🇳 मराठी</option>
+      <option value="ta">🇮🇳 தமிழ்</option>
+    </select>
+  </div>
+</header>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <div class="hero-dot"></div>
+        <span>AI-Powered Agriculture Platform</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="accent-word">Agentic AI</span><br>
+        <span class="green-word">Farmer</span><br>
+        Assistant
+      </h1>
+      <p class="hero-desc">
+        Your intelligent farming companion powered by AI. Real-time weather insights, soil analysis, crop planning, and smart equipment rentals — all in one platform.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="alertFarm()">⚡ Get Farm Alerts</button>
+        <a href="#dashboard" class="btn-secondary">📊 View Dashboard</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span>12K+</span>
+          <span>Farmers</span>
+        </div>
+        <div class="hero-stat">
+          <span>4</span>
+          <span>Languages</span>
+        </div>
+        <div class="hero-stat">
+          <span>48h</span>
+          <span>Support</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <span class="card-emoji">🌦</span>
+        <div class="card-label">Today's Weather</div>
+        <div class="card-value">32°C</div>
+        <div class="card-sub">Rain expected tomorrow</div>
+        <div class="card-bar"><div class="card-bar-fill" style="width:70%"></div></div>
+      </div>
+      <div class="hero-card">
+        <span class="card-emoji">🧪</span>
+        <div class="card-label">Soil Moisture</div>
+        <div class="card-value">45%</div>
+        <div class="card-sub">pH 6.8 • Nitrogen: Low</div>
+        <div class="card-bar"><div class="card-bar-fill" style="width:45%"></div></div>
+      </div>
+      <div class="hero-card">
+        <span class="card-emoji">🌾</span>
+        <div class="card-label">Crop Health</div>
+        <div class="card-value">Good</div>
+        <div class="card-sub">7-day plan active</div>
+        <div class="card-bar"><div class="card-bar-fill" style="width:82%"></div></div>
+      </div>
+      <div class="hero-card">
+        <span class="card-emoji">🚨</span>
+        <div class="card-label">Active Alerts</div>
+        <div class="card-value">2</div>
+        <div class="card-sub">Pest risk high</div>
+        <div class="card-bar"><div class="card-bar-fill" style="width:60%;background:linear-gradient(90deg,#f87171,#fca5a5)"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SEARCH ═══ -->
+<div class="search-wrap">
+  <div class="search-box">
+    <input type="text" class="search-input" id="search-input" placeholder="🔍  Search equipment, seeds, fertilizers, schemes..." onkeyup="searchItems()">
+    <button class="search-mic" onclick="toggleSearchVoice()" title="Voice search">🎤</button>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+
+<!-- ═══ ALERT BOX ═══ -->
+<div class="alert-box" id="farm-alert"></div>
+
+<!-- ═══ GET ALERTS BUTTON ═══ -->
+<div style="padding: 32px 60px 0; max-width: 1300px; margin: 0 auto;">
+  <div class="get-alerts-btn" style="margin: 0;">
+    <button onclick="alertFarm()">⚡ Get Farming Alerts</button>
+  </div>
+</div>
+
+<!-- ═══ DASHBOARD ═══ -->
+<div class="section" id="dashboard">
+  <div class="section-header">
+    <div class="section-label">Live Overview</div>
+    <h2 class="section-title">Farm <em>Intelligence</em> Dashboard</h2>
+  </div>
+  <div class="dashboard-grid">
+    <div class="dash-card weather">
+      <span class="dash-card-icon">🌦</span>
+      <div class="dash-card-title">Weather</div>
+      <div class="temp-display">32°C</div>
+      <div class="temp-sub">Partly Cloudy</div>
+      <p style="margin-top:10px;">🌧 Rain expected tomorrow</p>
+      <p>💨 Wind: 12 km/h NW</p>
+    </div>
+    <div class="dash-card soil">
+      <span class="dash-card-icon">🧪</span>
+      <div class="dash-card-title">Soil Analysis</div>
+      <h3>Soil Details</h3>
+      <p>💧 Moisture: 45%</p>
+      <p>⚗️ pH Level: 6.8</p>
+      <p>🌱 Nitrogen: <strong style="color:#ef4444">Low</strong></p>
+    </div>
+    <div class="dash-card plan">
+      <span class="dash-card-icon">📅</span>
+      <div class="dash-card-title">7-Day Plan</div>
+      <ul>
+        <li>Day 1 – Irrigation</li>
+        <li>Day 2 – Fertilizer</li>
+        <li>Day 3 – Weed Control</li>
+        <li>Day 4 – Pest Check</li>
+        <li>Day 5 – Spray</li>
+        <li>Day 6 – Rest</li>
+        <li>Day 7 – Harvest Review</li>
+      </ul>
+    </div>
+    <div class="dash-card alerts">
+      <span class="dash-card-icon">🚨</span>
+      <div class="dash-card-title">Active Alerts</div>
+      <h3>Alerts</h3>
+      <span class="alert-tag rain">🌧 Rain Expected</span>
+      <span class="alert-tag pest">🐛 Pest Risk: High</span>
+      <p style="margin-top:12px;font-size:12px;color:var(--text-light)">Last updated: 5 min ago</p>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"><hr class="divider-line"></div>
+
+<!-- ═══ EQUIPMENT RENTAL ═══ -->
+<div class="section" id="equipment">
+  <div class="section-header">
+    <div class="section-label">Rental Services</div>
+    <h2 class="section-title">Farm <em>Equipment</em> Rental</h2>
+  </div>
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="filterEq('all', this)">All Equipment</button>
+    <button class="filter-btn" onclick="filterEq('small', this)">🔧 Small Tools</button>
+    <button class="filter-btn" onclick="filterEq('medium', this)">⚙️ Medium Equipment</button>
+    <button class="filter-btn" onclick="filterEq('large', this)">🚜 Large Machinery</button>
+  </div>
+  <div class="equipment-grid" id="equipment-grid">
+    <div class="eq-card" data-cat="small" id="eq1">
+      <img src="https://images.unsplash.com/photo-1585420872330-a1e01b0ce75f?w=400&h=240&fit=crop" class="eq-img" alt="Spade Set">
+      <div class="eq-body">
+        <div class="eq-category">Small Tools</div>
+        <div class="eq-name">Spade Set</div>
+        <div class="eq-desc">Basic digging and soil tools</div>
+        <div class="eq-footer">
+          <div class="eq-price">₹50/day</div>
+          <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--sprout)"><div class="avail-dot"></div> Available</div>
+        </div>
+        <button class="book-btn" onclick="bookEquipment('Spade Set')">Book Now</button>
+      </div>
+    </div>
+    <div class="eq-card" data-cat="small" id="eq2">
+      <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad576?w=400&h=240&fit=crop" class="eq-img" alt="Sickle">
+      <div class="eq-body">
+        <div class="eq-category">Small Tools</div>
+        <div class="eq-name">Sickle & Knife</div>
+        <div class="eq-desc">Traditional harvesting tools</div>
+        <div class="eq-footer">
+          <div class="eq-price">₹40/day</div>
+          <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--sprout)"><div class="avail-dot"></div> Available</div>
+        </div>
+        <button class="book-btn" onclick="bookEquipment('Sickle & Knife')">Book Now</button>
+      </div>
+    </div>
+    <div class="eq-card" data-cat="medium" id="eq3">
+      <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad576?w=400&h=240&fit=crop" class="eq-img" alt="Tiller">
+      <div class="eq-body">
+        <div class="eq-category">Medium Equipment</div>
+        <div class="eq-name">Tiller Machine</div>
+        <div class="eq-desc">Soil preparation & tilling</div>
+        <div class="eq-footer">
+          <div class="eq-price">₹500/day</div>
+          <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--sprout)"><div class="avail-dot"></div> Available</div>
+        </div>
+        <button class="book-btn" onclick="bookEquipment('Tiller Machine')">Book Now</button>
+      </div>
+    </div>
+    <div class="eq-card" data-cat="medium" id="eq4">
+      <img src="https://images.unsplash.com/photo-1589923188900-85dcd7441777?w=400&h=240&fit=crop" class="eq-img" alt="Sprayer">
+      <div class="eq-body">
+        <div class="eq-category">Medium Equipment</div>
+        <div class="eq-name">Sprayer Machine</div>
+        <div class="eq-desc">Pesticide & fertilizer spraying</div>
+        <div class="eq-footer">
+          <div class="eq-price">₹300/day</div>
+          <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--sprout)"><div class="avail-dot"></div> Available</div>
+        </div>
+        <button class="book-btn" onclick="bookEquipment('Sprayer Machine')">Book Now</button>
+      </div>
+    </div>
+    <div class="eq-card" data-cat="large" id="eq5">
+      <img src="https://images.unsplash.com/photo-1590080876-4b63245e5d27?w=400&h=240&fit=crop" class="eq-img" alt="Tractor">
+      <div class="eq-body">
+        <div class="eq-category">Large Machinery</div>
+        <div class="eq-name">Tractor</div>
+        <div class="eq-desc">Multi-purpose heavy farming</div>
+        <div class="eq-footer">
+          <div class="eq-price">₹1,500/day</div>
+          <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--sprout)"><div class="avail-dot"></div> Available</div>
+        </div>
+        <button class="book-btn" onclick="bookEquipment('Tractor')">Book Now</button>
+      </div>
+    </div>
+    <div class="eq-card" data-cat="large" id="eq6">
+      <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=400&h=240&fit=crop" class="eq-img" alt="Harvester">
+      <div class="eq-body">
+        <div class="eq-category">Large Machinery</div>
+        <div class="eq-name">Combine Harvester</div>
+        <div class="eq-desc">Automated grain harvesting</div>
+        <div class="eq-footer">
+          <div class="eq-price">₹2,500/day</div>
+          <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--sprout)"><div class="avail-dot"></div> Available</div>
+        </div>
+        <button class="book-btn" onclick="bookEquipment('Combine Harvester')">Book Now</button>
+      </div>
+    </div>
+    <div class="eq-card" data-cat="large" id="eq7">
+      <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400&h=240&fit=crop" class="eq-img" alt="Pump Set">
+      <div class="eq-body">
+        <div class="eq-category">Large Machinery</div>
+        <div class="eq-name">Pump Set</div>
+        <div class="eq-desc">Water irrigation system</div>
+        <div class="eq-footer">
+          <div class="eq-price">₹800/day</div>
+          <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--sprout)"><div class="avail-dot"></div> Available</div>
+        </div>
+        <button class="book-btn" onclick="bookEquipment('Pump Set')">Book Now</button>
+      </div>
+    </div>
+    <div class="eq-card" data-cat="large" id="eq8">
+      <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=400&h=240&fit=crop" class="eq-img" alt="Thresher">
+      <div class="eq-body">
+        <div class="eq-category">Large Machinery</div>
+        <div class="eq-name">Thresher Machine</div>
+        <div class="eq-desc">Efficient grain extraction</div>
+        <div class="eq-footer">
+          <div class="eq-price">₹2,000/day</div>
+          <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--sprout)"><div class="avail-dot"></div> Available</div>
+        </div>
+        <button class="book-btn" onclick="bookEquipment('Thresher Machine')">Book Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"><hr class="divider-line"></div>
+
+<!-- ═══ SHOP ═══ -->
+<div class="section shop-section" id="shop">
+  <div class="section-header">
+    <div class="section-label">Farm Store</div>
+    <h2 class="section-title">Buy <em>Quality</em> Farm Products</h2>
+  </div>
+  <div class="product-tabs">
+    <button class="product-tab active" onclick="filterProd('all', this)">All Products</button>
+    <button class="product-tab" onclick="filterProd('pesticide', this)">🧴 Pesticides</button>
+    <button class="product-tab" onclick="filterProd('seed', this)">🌱 Seeds</button>
+    <button class="product-tab" onclick="filterProd('fertilizer', this)">🧪 Fertilizers</button>
+  </div>
+  <div class="product-grid" id="product-grid">
+    <!-- Pesticides -->
+    <div class="prod-card" data-type="pesticide" id="prod1">
+      <img src="https://images.unsplash.com/photo-1605986945649-a867db92eec5?w=400&h=200&fit=crop" class="prod-img" alt="Neem Oil">
+      <div class="prod-body">
+        <div class="prod-type">Pesticide · Organic</div>
+        <div class="prod-name">Neem Oil</div>
+        <div class="prod-desc">100% organic pest control solution</div>
+        <div class="prod-price-row"><span class="prod-price">₹350</span><span class="prod-unit">per 500ml</span></div>
+        <div class="prod-rating">⭐⭐⭐⭐⭐ 245 reviews</div>
+        <button class="add-cart-btn" onclick="addToCart('prod1','Neem Oil',350)">🛒 Add to Cart</button>
+      </div>
+    </div>
+    <div class="prod-card" data-type="pesticide" id="prod2">
+      <img src="https://images.unsplash.com/photo-1584308666744-24d5f400f6f1?w=400&h=200&fit=crop" class="prod-img" alt="Pesticide">
+      <div class="prod-body">
+        <div class="prod-type">Pesticide · Chemical</div>
+        <div class="prod-name">Chemical Pesticide</div>
+        <div class="prod-desc">Strong broad-spectrum pest elimination</div>
+        <div class="prod-price-row"><span class="prod-price">₹450</span><span class="prod-unit">per 1 litre</span></div>
+        <div class="prod-rating">⭐⭐⭐⭐ 189 reviews</div>
+        <button class="add-cart-btn" onclick="addToCart('prod2','Chemical Pesticide',450)">🛒 Add to Cart</button>
+      </div>
+    </div>
+    <div class="prod-card" data-type="pesticide" id="prod3">
+      <img src="https://images.unsplash.com/photo-1600126613408-eca07af79519?w=400&h=200&fit=crop" class="prod-img" alt="Fungicide">
+      <div class="prod-body">
+        <div class="prod-type">Pesticide · Fungicide</div>
+        <div class="prod-name">Fungicide Spray</div>
+        <div class="prod-desc">Effective disease prevention spray</div>
+        <div class="prod-price-row"><span class="prod-price">₹280</span><span class="prod-unit">per 500ml</span></div>
+        <div class="prod-rating">⭐⭐⭐⭐⭐ 312 reviews</div>
+        <button class="add-cart-btn" onclick="addToCart('prod3','Fungicide Spray',280)">🛒 Add to Cart</button>
+      </div>
+    </div>
+    <!-- Seeds -->
+    <div class="prod-card" data-type="seed" id="prod4">
+      <img src="https://images.unsplash.com/photo-1585110396000-c9fbe2915b6f?w=400&h=200&fit=crop" class="prod-img" alt="Rice Seeds">
+      <div class="prod-body">
+        <div class="prod-type">Seeds · Rice</div>
+        <div class="prod-name">High Yield Rice Seeds</div>
+        <div class="prod-desc">Premium hybrid variety, high germination</div>
+        <div class="prod-price-row"><span class="prod-price">₹450</span><span class="prod-unit">per 5kg</span></div>
+        <div class="prod-rating">⭐⭐⭐⭐⭐ 428 reviews</div>
+        <button class="add-cart-btn" onclick="addToCart('prod4','Rice Seeds',450)">🛒 Add to Cart</button>
+      </div>
+    </div>
+    <div class="prod-card" data-type="seed" id="prod5">
+      <img src="https://images.unsplash.com/photo-1471193945769-d71b67cde814?w=400&h=200&fit=crop" class="prod-img" alt="Wheat Seeds">
+      <div class="prod-body">
+        <div class="prod-type">Seeds · Wheat</div>
+        <div class="prod-name">Wheat Seeds</div>
+        <div class="prod-desc">Disease resistant variety, high yield</div>
+        <div class="prod-price-row"><span class="prod-price">₹380</span><span class="prod-unit">per 5kg</span></div>
+        <div class="prod-rating">⭐⭐⭐⭐ 356 reviews</div>
+        <button class="add-cart-btn" onclick="addToCart('prod5','Wheat Seeds',380)">🛒 Add to Cart</button>
+      </div>
+    </div>
+    <div class="prod-card" data-type="seed" id="prod6">
+      <img src="https://images.unsplash.com/photo-1552053831-71594a27c62d?w=400&h=200&fit=crop" class="prod-img" alt="Cotton Seeds">
+      <div class="prod-body">
+        <div class="prod-type">Seeds · Cotton</div>
+        <div class="prod-name">Cotton Seeds</div>
+        <div class="prod-desc">High germination rate, Bt variety</div>
+        <div class="prod-price-row"><span class="prod-price">₹520</span><span class="prod-unit">per 5kg</span></div>
+        <div class="prod-rating">⭐⭐⭐⭐⭐ 234 reviews</div>
+        <button class="add-cart-btn" onclick="addToCart('prod6','Cotton Seeds',520)">🛒 Add to Cart</button>
+      </div>
+    </div>
+    <!-- Fertilizers -->
+    <div class="prod-card" data-type="fertilizer" id="prod7">
+      <img src="https://images.unsplash.com/photo-1577557995664-ceb9ec3a1fa9?w=400&h=200&fit=crop" class="prod-img" alt="Urea">
+      <div class="prod-body">
+        <div class="prod-type">Fertilizer · Nitrogen</div>
+        <div class="prod-name">Urea Fertilizer</div>
+        <div class="prod-desc">High nitrogen content, fast acting</div>
+        <div class="prod-price-row"><span class="prod-price">₹380</span><span class="prod-unit">per 25kg</span></div>
+        <div class="prod-rating">⭐⭐⭐⭐⭐ 567 reviews</div>
+        <button class="add-cart-btn" onclick="addToCart('prod7','Urea Fertilizer',380)">🛒 Add to Cart</button>
+      </div>
+    </div>
+    <div class="prod-card" data-type="fertilizer" id="prod8">
+      <img src="https://images.unsplash.com/photo-1599599810972-9a2f32340d5e?w=400&h=200&fit=crop" class="prod-img" alt="DAP">
+      <div class="prod-body">
+        <div class="prod-type">Fertilizer · NPK</div>
+        <div class="prod-name">DAP Fertilizer</div>
+        <div class="prod-desc">Phosphorus & Nitrogen combination</div>
+        <div class="prod-price-row"><span class="prod-price">₹420</span><span class="prod-unit">per 25kg</span></div>
+        <div class="prod-rating">⭐⭐⭐⭐ 489 reviews</div>
+        <button class="add-cart-btn" onclick="addToCart('prod8','DAP Fertilizer',420)">🛒 Add to Cart</button>
+      </div>
+    </div>
+    <div class="prod-card" data-type="fertilizer" id="prod9">
+      <img src="https://images.unsplash.com/photo-1559027615-cd2628902d4a?w=400&h=200&fit=crop" class="prod-img" alt="Compost">
+      <div class="prod-body">
+        <div class="prod-type">Fertilizer · Organic</div>
+        <div class="prod-name">Organic Compost</div>
+        <div class="prod-desc">Pure natural humus, 100% organic</div>
+        <div class="prod-price-row"><span class="prod-price">₹320</span><span class="prod-unit">per 20kg</span></div>
+        <div class="prod-rating">⭐⭐⭐⭐⭐ 623 reviews</div>
+        <button class="add-cart-btn" onclick="addToCart('prod9','Organic Compost',320)">🛒 Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"><hr class="divider-line"></div>
+
+<!-- ═══ SCHEMES ═══ -->
+<div class="section" id="schemes">
+  <div class="section-header">
+    <div class="section-label">Government Support</div>
+    <h2 class="section-title">Farm <em>Schemes</em> & Benefits</h2>
+  </div>
+  <div class="schemes-grid">
+    <div class="scheme-card">
+      <div class="scheme-icon-wrap">💰</div>
+      <div class="scheme-name">PM-KISAN Scheme</div>
+      <div class="scheme-desc">Direct income support of ₹6,000 per year to all farmer families across India.</div>
+      <div class="scheme-details">
+        <div class="scheme-detail"><span class="scheme-detail-key">Eligibility:</span><span class="scheme-detail-val">All farmer families</span></div>
+        <div class="scheme-detail"><span class="scheme-detail-key">Amount:</span><span class="scheme-detail-val">₹6,000/year (3 installments)</span></div>
+      </div>
+      <button class="apply-btn" onclick="applyScheme('PM-KISAN')">Apply Now →</button>
+    </div>
+    <div class="scheme-card">
+      <div class="scheme-icon-wrap">🌾</div>
+      <div class="scheme-name">Pradhan Mantri Fasal Beema Yojana</div>
+      <div class="scheme-desc">Crop insurance to protect against losses from natural calamities and pests.</div>
+      <div class="scheme-details">
+        <div class="scheme-detail"><span class="scheme-detail-key">Eligibility:</span><span class="scheme-detail-val">All farmers</span></div>
+        <div class="scheme-detail"><span class="scheme-detail-key">Premium:</span><span class="scheme-detail-val">₹240–600 (very affordable)</span></div>
+      </div>
+      <button class="apply-btn" onclick="applyScheme('Fasal Beema')">Apply Now →</button>
+    </div>
+    <div class="scheme-card">
+      <div class="scheme-icon-wrap">🌊</div>
+      <div class="scheme-name">PM Krishi Sinchayee Yojana</div>
+      <div class="scheme-desc">Water conservation and efficient irrigation for all agricultural land holders.</div>
+      <div class="scheme-details">
+        <div class="scheme-detail"><span class="scheme-detail-key">Eligibility:</span><span class="scheme-detail-val">All farm holders</span></div>
+        <div class="scheme-detail"><span class="scheme-detail-key">Benefit:</span><span class="scheme-detail-val">40–50% cost subsidy</span></div>
+      </div>
+      <button class="apply-btn" onclick="applyScheme('Sinchayee')">Apply Now →</button>
+    </div>
+    <div class="scheme-card">
+      <div class="scheme-icon-wrap">🏦</div>
+      <div class="scheme-name">Agricultural Loans at Low Interest</div>
+      <div class="scheme-desc">Easy loans at 4% interest rate for all agricultural and allied activities.</div>
+      <div class="scheme-details">
+        <div class="scheme-detail"><span class="scheme-detail-key">Eligibility:</span><span class="scheme-detail-val">Farmers with land documents</span></div>
+        <div class="scheme-detail"><span class="scheme-detail-key">Amount:</span><span class="scheme-detail-val">Up to ₹10,00,000</span></div>
+      </div>
+      <button class="apply-btn" onclick="applyScheme('Agri Loan')">Apply Now →</button>
+    </div>
+    <div class="scheme-card">
+      <div class="scheme-icon-wrap">🌱</div>
+      <div class="scheme-name">Organic Farming Subsidy</div>
+      <div class="scheme-desc">50–90% subsidy for organic farming certification and organic inputs.</div>
+      <div class="scheme-details">
+        <div class="scheme-detail"><span class="scheme-detail-key">Eligibility:</span><span class="scheme-detail-val">Interested farmers</span></div>
+        <div class="scheme-detail"><span class="scheme-detail-key">Support:</span><span class="scheme-detail-val">₹50,000–3,00,000/hectare</span></div>
+      </div>
+      <button class="apply-btn" onclick="applyScheme('Organic Subsidy')">Apply Now →</button>
+    </div>
+    <div class="scheme-card">
+      <div class="scheme-icon-wrap">🏘️</div>
+      <div class="scheme-name">Kisan Credit Card</div>
+      <div class="scheme-desc">Easy credit facility from nationalized banks for farming and allied activities.</div>
+      <div class="scheme-details">
+        <div class="scheme-detail"><span class="scheme-detail-key">Eligibility:</span><span class="scheme-detail-val">Valid land record holders</span></div>
+        <div class="scheme-detail"><span class="scheme-detail-key">Credit:</span><span class="scheme-detail-val">₹25,000–3,00,000</span></div>
+      </div>
+      <button class="apply-btn" onclick="applyScheme('KCC')">Apply Now →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     FEATURE 5 — AI VOICE ASSISTANT SECTION
+════════════════════════════════════════ -->
+<div class="section-divider"><hr class="divider-line"></div>
+
+<div class="section voice-section" id="voice-assistant">
+  <div class="section-header">
+    <div class="section-label">Multilingual AI</div>
+    <h2 class="section-title">🎤 <em>Voice</em> Assistant</h2>
+  </div>
+
+  <!-- Hero card with mic -->
+  <div class="voice-hero-card">
+    <div class="voice-grid">
+      <div class="voice-mic-col">
+        <button class="voice-mic-btn" id="ai-mic-btn" onclick="toggleAIMic()">🎤</button>
+        <div class="voice-mic-label" id="ai-mic-label">Press & Speak</div>
+      </div>
+      <div class="voice-info-col">
+        <h3 id="voice-hero-title">Ask your AI Farming Assistant</h3>
+        <p id="voice-hero-desc">Ask about weather, fertilizers, pests, harvest timing, soil health — in <strong style="color:var(--wheat)">Marathi, Hindi, Tamil</strong> or English. AI answers and speaks back!</p>
+        <div class="quick-questions" id="ai-quick-qs"></div>
+      </div>
+    </div>
+    <div class="voice-answer-bubble" id="ai-answer-bubble">
+      <div class="vab-q" id="vab-q-label">You asked:</div>
+      <div class="vab-q-text" id="vab-q-text"></div>
+      <div class="vab-a-text" id="vab-a-text"></div>
+    </div>
+  </div>
+
+  <!-- Text input -->
+  <div class="voice-input-wrap">
+    <input type="text" class="voice-text-input" id="ai-text-input"
+      placeholder="Type your question in any language and press Enter..."
+      onkeydown="if(event.key==='Enter') submitAIQuestion()" />
+    <button class="voice-send-btn" onclick="submitAIQuestion()" id="ai-send-btn">Send ➤</button>
+  </div>
+
+  <!-- Chat history -->
+  <div class="dash-card" style="padding:24px;">
+    <div class="dash-card-title">💬 Conversation History</div>
+    <div class="qa-history-wrap" id="ai-qa-history">
+      <div class="t-empty">
+        <span class="t-empty-icon">🌾</span>
+        <p>No questions yet. Press the mic or type above!</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     FEATURE 6 — FARM EXPENSE & PROFIT TRACKER
+════════════════════════════════════════════ -->
+<div class="section-divider"><hr class="divider-line"></div>
+
+<div class="section tracker-section" id="expense-tracker">
+  <div class="section-header">
+    <div class="section-label">Farm Finance</div>
+    <h2 class="section-title">📈 Expense & <em>Profit</em> Tracker</h2>
+  </div>
+
+  <!-- Stats row -->
+  <div class="tracker-stat-grid">
+    <div class="t-stat income">
+      <span class="t-stat-icon">💰</span>
+      <div class="t-stat-val" id="ts-income">₹0</div>
+      <div class="t-stat-label">Total Income</div>
+    </div>
+    <div class="t-stat expense">
+      <span class="t-stat-icon">💸</span>
+      <div class="t-stat-val" id="ts-expense">₹0</div>
+      <div class="t-stat-label">Total Expense</div>
+    </div>
+    <div class="t-stat profit">
+      <span class="t-stat-icon">📊</span>
+      <div class="t-stat-val" id="ts-profit">₹0</div>
+      <div class="t-stat-label">Net Profit / Loss</div>
+    </div>
+    <div class="t-stat predict">
+      <span class="t-stat-icon">🔮</span>
+      <div class="t-stat-val" id="ts-predict">—</div>
+      <div class="t-stat-label">AI Forecast (Next Month)</div>
+    </div>
+  </div>
+
+  <!-- Tab row -->
+  <div class="tracker-tab-row">
+    <button class="t-tab active" onclick="showTrackerTab('add', this)">➕ Add Entry</button>
+    <button class="t-tab" onclick="showTrackerTab('entries', this)">📋 All Entries</button>
+    <button class="t-tab" onclick="showTrackerTab('chart', this)">📊 Chart</button>
+    <button class="t-tab" onclick="showTrackerTab('report', this)">🤖 AI Report</button>
+  </div>
+
+  <!-- ADD TAB -->
+  <div class="t-tab-content active" id="ttab-add">
+    <div class="tracker-card">
+      <div class="tracker-card-title">➕ Add New Entry</div>
+      <div class="t-form-grid">
+        <div class="t-form-group">
+          <label class="t-form-label">Date</label>
+          <input type="date" id="te-date" class="t-form-input" />
+        </div>
+        <div class="t-form-group">
+          <label class="t-form-label">Type</label>
+          <select id="te-type" class="t-form-select">
+            <option value="expense">💸 Expense</option>
+            <option value="income">💰 Income</option>
+          </select>
+        </div>
+        <div class="t-form-group">
+          <label class="t-form-label">Category</label>
+          <select id="te-cat" class="t-form-select">
+            <option>🌱 Seeds</option>
+            <option>🧪 Fertilizer</option>
+            <option>🧴 Pesticide</option>
+            <option>👷 Labour</option>
+            <option>💧 Irrigation</option>
+            <option>🚜 Equipment Rent</option>
+            <option>🌾 Crop Sale</option>
+            <option>🏛️ Govt Subsidy</option>
+            <option>📦 Other</option>
+          </select>
+        </div>
+        <div class="t-form-group">
+          <label class="t-form-label">Amount (₹)</label>
+          <input type="number" id="te-amt" class="t-form-input" placeholder="e.g. 1500" min="0" />
+        </div>
+        <div class="t-form-group" style="grid-column:1/-1;">
+          <label class="t-form-label">Note</label>
+          <input type="text" id="te-note" class="t-form-input" placeholder="e.g. Wheat seeds 10kg from Rahul supplier" />
+        </div>
+      </div>
+      <button class="t-add-btn" onclick="addTrackerEntry()">✅ Add Entry</button>
+    </div>
+  </div>
+
+  <!-- ENTRIES TAB -->
+  <div class="t-tab-content" id="ttab-entries">
+    <div class="tracker-card">
+      <div class="tracker-card-title">📋 All Entries</div>
+      <div id="t-entries-wrap">
+        <div class="t-empty" id="t-no-entries"><span class="t-empty-icon">📝</span><p>No entries yet. Add your first entry!</p></div>
+        <div style="overflow-x:auto">
+          <table class="t-table" id="t-entries-table" style="display:none">
+            <thead>
+              <tr>
+                <th>Date</th><th>Type</th><th>Category</th><th>Note</th><th>Amount</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="t-entries-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHART TAB -->
+  <div class="t-tab-content" id="ttab-chart">
+    <div class="tracker-card">
+      <div class="tracker-card-title">📊 Monthly Income vs Expense</div>
+      <div id="t-bar-chart-wrap">
+        <div class="t-empty"><span class="t-empty-icon">📊</span><p>Add entries to see chart</p></div>
+      </div>
+    </div>
+    <div class="tracker-card" style="margin-top:20px">
+      <div class="tracker-card-title">🥧 Expense by Category</div>
+      <div id="t-cat-breakdown">
+        <div class="t-empty"><span class="t-empty-icon">📦</span><p>No expense entries yet</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI REPORT TAB -->
+  <div class="t-tab-content" id="ttab-report">
+    <div class="tracker-card">
+      <div class="tracker-card-title">🤖 AI Monthly Farm Report</div>
+      <div id="t-ai-report">
+        <div class="t-empty"><span class="t-empty-icon">🤖</span><p>Add entries to generate your AI report</p></div>
+      </div>
+      <button class="t-add-btn" style="margin-top:16px;" onclick="generateTrackerReport()">🔄 Generate Report</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">🌿 Agentic AI Farmer</div>
+      <div class="footer-desc">Empowering Indian farmers with AI-driven intelligence</div>
+    </div>
+    <div class="footer-links">
+      <a href="#">Dashboard</a>
+      <a href="#">Equipment</a>
+      <a href="#">Shop</a>
+      <a href="#">Schemes</a>
+      <a href="#voice-assistant">🎤 Voice AI</a>
+      <a href="#expense-tracker">📈 Tracker</a>
+      <a href="#">Admin Panel</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ VOICE MODAL ═══ -->
+<div class="modal-backdrop" id="voice-modal">
+  <div class="modal-box" style="width:380px;">
+    <div class="modal-head">
+      <h3>Voice Assistant</h3>
+      <button class="modal-close" onclick="toggleVoice()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="voice-center">
+        <div class="mic-ring">🎤</div>
+        <div class="voice-status-text" id="voice-status">Click a command or speak</div>
+        <div id="voice-transcript" style="font-size:14px;color:var(--text-mid);min-height:24px;margin-bottom:16px;"></div>
+      </div>
+      <div style="font-family:var(--font-mono);font-size:9px;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-light);margin-bottom:10px;">Try these commands:</div>
+      <div class="voice-commands">
+        <button class="cmd-btn" onclick="voiceCmd('show alerts')">Show Alerts</button>
+        <button class="cmd-btn" onclick="voiceCmd('show schemes')">Show Schemes</button>
+        <button class="cmd-btn" onclick="voiceCmd('show equipment')">Equipment</button>
+        <button class="cmd-btn" onclick="voiceCmd('open cart')">Open Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CART MODAL ═══ -->
+<div class="modal-backdrop" id="cart-modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>🛒 Shopping Cart</h3>
+      <button class="modal-close" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="cart-items">
+        <p style="text-align:center;color:var(--text-light);padding:20px 0;">Your cart is empty</p>
+      </div>
+      <div id="cart-total-section" style="display:none;">
+        <div class="cart-total">
+          <span style="font-size:14px;color:var(--text-mid);">Total</span>
+          <span class="cart-total-amt" id="cart-total-amt">₹0</span>
+        </div>
+        <button class="checkout-btn" style="width:100%;margin-top:12px;" onclick="checkout()">Checkout →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ BOOKINGS MODAL ═══ -->
+<div class="modal-backdrop" id="bookings-modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>📅 My Bookings</h3>
+      <button class="modal-close" onclick="toggleBookings()">✕</button>
+    </div>
+    <div class="modal-body" id="bookings-body">
+      <p style="text-align:center;color:var(--text-light);padding:20px 0;">No active bookings</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TOAST ═══ -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══ FARMER PROFILE MODAL (for collecting name/phone before saving) ═══ -->
+<div class="modal-backdrop" id="profile-modal" style="z-index:550;">
+  <div class="modal-box" style="width:380px;">
+    <div class="modal-head">
+      <h3>👨‍🌾 Your Details</h3>
+      <button class="modal-close" onclick="document.getElementById('profile-modal').classList.remove('open')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:13px;color:var(--text-mid);margin-bottom:16px;">Enter your details to save your order / booking to Firebase.</p>
+      <div style="display:grid;gap:12px;">
+        <div>
+          <label style="font-size:11px;font-weight:600;color:var(--text-light);display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.08em;">Your Name *</label>
+          <input id="farmer-name" placeholder="e.g. Rajesh Kumar" style="width:100%;padding:10px 14px;border:1.5px solid rgba(196,129,58,0.25);border-radius:10px;font-size:13px;font-family:var(--font-body);outline:none;background:var(--offwhite);color:var(--text-dark);">
+        </div>
+        <div>
+          <label style="font-size:11px;font-weight:600;color:var(--text-light);display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.08em;">Phone Number *</label>
+          <input id="farmer-phone" placeholder="e.g. 9876543210" type="tel" style="width:100%;padding:10px 14px;border:1.5px solid rgba(196,129,58,0.25);border-radius:10px;font-size:13px;font-family:var(--font-body);outline:none;background:var(--offwhite);color:var(--text-dark);">
+        </div>
+        <div>
+          <label style="font-size:11px;font-weight:600;color:var(--text-light);display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.08em;">Village / District</label>
+          <input id="farmer-village" placeholder="e.g. Nashik, Maharashtra" style="width:100%;padding:10px 14px;border:1.5px solid rgba(196,129,58,0.25);border-radius:10px;font-size:13px;font-family:var(--font-body);outline:none;background:var(--offwhite);color:var(--text-dark);">
+        </div>
+        <button onclick="saveProfileAndProceed()" style="padding:13px;background:linear-gradient(135deg,var(--leaf),var(--sprout));color:white;border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--font-body);">
+          ✅ Save &amp; Continue
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// ═══ HARDCODED FIREBASE CONFIG (only admin can change this in the code) ═══
+const FIREBASE_CONFIG = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+// ═══ GLOBAL STATE ═══
+let _db = null;
+let _app = null;
+let cart = {};
+let bookings = [];
+let currentLang = 'en';
+let _pendingAction = null;
+
+// ═══ AUTO-CONNECT ON LOAD (silent, no UI) ═══
+window.addEventListener('load', async () => {
+  try {
+    const existing = getApps();
+    _app = existing.length > 0 ? existing[0] : initializeApp(FIREBASE_CONFIG);
+    _db = getFirestore(_app);
+    loadProductsFromFirebase();
+  } catch(e) {
+    console.warn('Firebase connection failed:', e.message);
+  }
+});
+
+// ═══ LOAD PRODUCTS FROM FIREBASE ═══
+async function loadProductsFromFirebase() {
+  if (!_db) return;
+  // Listen for products in real-time and update the shop
+  const q = query(collection(_db, 'products'));
+  onSnapshot(q, snap => {
+    const fbProds = snap.docs.map(d => ({id: d.id, ...d.data()}));
+    if (fbProds.length > 0) renderFirebaseProducts(fbProds);
+  });
+  const eq = query(collection(_db, 'equipment'));
+  onSnapshot(eq, snap => {
+    const fbEq = snap.docs.map(d => ({id: d.id, ...d.data()}));
+    if (fbEq.length > 0) renderFirebaseEquipment(fbEq);
+  });
+}
+
+function renderFirebaseProducts(prods) {
+  // Only update if admin has added products to Firebase
+  const grid = document.getElementById('product-grid');
+  if (!grid || !prods.length) return;
+  const typeIcon = {pesticide:'🧴', seed:'🌱', fertilizer:'🧪'};
+  const extra = prods.map(p => `
+    <div class="prod-card" data-type="${p.category||'all'}" id="fb-${p.id}">
+      <div style="height:150px;background:linear-gradient(135deg,var(--glow-green),rgba(196,129,58,0.1));display:flex;align-items:center;justify-content:center;font-size:48px;">
+        ${typeIcon[p.category]||'📦'}
+      </div>
+      <div class="prod-body">
+        <div class="prod-type">${p.category||'Product'} · From Admin</div>
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-desc">${p.description||''}</div>
+        <div class="prod-price-row"><span class="prod-price">₹${p.price}</span><span class="prod-unit">${p.unit||''}</span></div>
+        <div class="prod-rating" style="color:var(--leaf);font-size:11px;">📦 Stock: ${p.stock||'N/A'}</div>
+        <button class="add-cart-btn" onclick="addToCart('fb-${p.id}','${p.name}',${p.price})">🛒 Add to Cart</button>
+      </div>
+    </div>
+  `).join('');
+  // Append Firebase products after static ones (if not already there)
+  prods.forEach(p => {
+    if (!document.getElementById('fb-'+p.id)) {
+      grid.insertAdjacentHTML('beforeend', extra);
+    }
+  });
+}
+
+function renderFirebaseEquipment(equip) {
+  const grid = document.getElementById('equipment-grid');
+  if (!grid || !equip.length) return;
+  equip.forEach(e => {
+    if (!document.getElementById('fb-eq-'+e.id)) {
+      const avail = e.availability || 'available';
+      const availColor = avail === 'available' ? 'var(--sprout)' : avail === 'maintenance' ? '#f59e0b' : '#ef4444';
+      const card = `
+        <div class="eq-card" data-cat="${e.category||'large'}" id="fb-eq-${e.id}">
+          <div style="height:160px;background:linear-gradient(135deg,rgba(74,124,63,0.15),rgba(196,129,58,0.1));display:flex;align-items:center;justify-content:center;font-size:52px;">🚜</div>
+          <div class="eq-body">
+            <div class="eq-category">${e.category||'Equipment'} · From Admin</div>
+            <div class="eq-name">${e.name}</div>
+            <div class="eq-desc">${e.description||''}</div>
+            <div class="eq-footer">
+              <div class="eq-price">₹${e.pricePerDay||e.price||0}/day</div>
+              <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:${availColor}">
+                <div style="width:7px;height:7px;border-radius:50%;background:${availColor};"></div> ${avail}
+              </div>
+            </div>
+            ${avail === 'available' ? `<button class="book-btn" onclick="bookEquipment('${e.name}', ${e.pricePerDay||e.price||0})">Book Now</button>` : `<button class="book-btn" style="opacity:0.4;cursor:not-allowed;" disabled>Unavailable</button>`}
+          </div>
+        </div>`;
+      grid.insertAdjacentHTML('beforeend', card);
+    }
+  });
+}
+
+// ═══ TOAST ═══
+window.showToast = function(msg, type='success') {
+  const t = document.getElementById('toast');
+  const icons = {success:'✅', error:'❌', info:'ℹ️'};
+  t.innerHTML = `${icons[type]||'ℹ️'} ${msg}`;
+  t.className = `toast show ${type}`;
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 3500);
+};
+
+// ═══ FARMER PROFILE ═══
+function getFarmerProfile() {
+  return {
+    userName: localStorage.getItem('farmer_name') || '',
+    phone: localStorage.getItem('farmer_phone') || '',
+    village: localStorage.getItem('farmer_village') || '',
+  };
+}
+
+function saveFarmerProfile() {
+  const name = document.getElementById('farmer-name').value.trim();
+  const phone = document.getElementById('farmer-phone').value.trim();
+  const village = document.getElementById('farmer-village').value.trim();
+  if (!name || !phone) { showToast('Name and phone are required!', 'error'); return false; }
+  localStorage.setItem('farmer_name', name);
+  localStorage.setItem('farmer_phone', phone);
+  localStorage.setItem('farmer_village', village);
+  return {userName: name, phone, village};
+}
+
+window.saveProfileAndProceed = function() {
+  const profile = saveFarmerProfile();
+  if (!profile) return;
+  document.getElementById('profile-modal').classList.remove('open');
+  if (_pendingAction) { _pendingAction(profile); _pendingAction = null; }
+};
+
+function requireProfile(action) {
+  const existing = getFarmerProfile();
+  if (existing.userName && existing.phone) {
+    action(existing);
+  } else {
+    _pendingAction = action;
+    document.getElementById('farmer-name').value = existing.userName;
+    document.getElementById('farmer-phone').value = existing.phone;
+    document.getElementById('farmer-village').value = existing.village;
+    document.getElementById('profile-modal').classList.add('open');
+  }
+}
+
+// ═══ ALERTS ═══
+window.alertFarm = function() {
+  const box = document.getElementById('farm-alert');
+  box.style.display = 'block';
+  box.innerHTML = `
+    <strong>🚨 Farming Instructions</strong><br><br>
+    🌧 <strong>Rain Alert:</strong> Rain expected tomorrow. Stop irrigation immediately.<br>
+    🐛 <strong>Pest Control:</strong> Spray Neem oil 3ml per litre of water.<br>
+    🌱 <strong>Soil Advice:</strong> Nitrogen is low — Apply Urea fertilizer this week.
+  `;
+  box.scrollIntoView({behavior:'smooth', block:'nearest'});
+};
+
+// ═══ FILTER EQUIPMENT ═══
+window.filterEq = function(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.eq-card').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+  });
+};
+
+// ═══ FILTER PRODUCTS ═══
+window.filterProd = function(type, btn) {
+  document.querySelectorAll('.product-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.prod-card').forEach(card => {
+    card.style.display = (type === 'all' || card.dataset.type === type) ? 'block' : 'none';
+  });
+};
+
+// ═══ CART ═══
+window.addToCart = function(id, name, price) {
+  if (cart[id]) cart[id].qty++;
+  else cart[id] = {name, price, qty: 1};
+  updateCart();
+  showToast(`${name} added to cart!`);
+};
+
+window.removeFromCart = function(id) {
+  delete cart[id];
+  updateCart();
+};
+
+function updateCart() {
+  const items = document.getElementById('cart-items');
+  const totalSec = document.getElementById('cart-total-section');
+  const keys = Object.keys(cart);
+  const cnt = keys.reduce((s,k) => s + cart[k].qty, 0);
+  const badge = document.getElementById('cart-count');
+  badge.textContent = cnt;
+  badge.style.display = cnt > 0 ? 'flex' : 'none';
+
+  if (!keys.length) {
+    items.innerHTML = `<p style="text-align:center;color:var(--text-light);padding:20px 0;">Your cart is empty</p>`;
+    totalSec.style.display = 'none';
+    return;
+  }
+  let total = 0, html = '';
+  keys.forEach(k => {
+    const it = cart[k];
+    const sub = it.price * it.qty;
+    total += sub;
+    html += `<div class="cart-item">
+      <div><div class="cart-item-name">${it.name}</div>
+      <div class="cart-item-price">₹${it.price} × ${it.qty} = ₹${sub}</div></div>
+      <button class="remove-btn" onclick="removeFromCart('${k}')">Remove</button>
+    </div>`;
+  });
+  items.innerHTML = html;
+  document.getElementById('cart-total-amt').textContent = '₹' + total;
+  totalSec.style.display = 'block';
+}
+
+window.checkout = async function() {
+  const total = Object.values(cart).reduce((s,it) => s + it.price * it.qty, 0);
+  if (!total) return;
+
+  requireProfile(async profile => {
+    const orderData = {
+      ...profile,
+      items: Object.values(cart).map(it => ({name: it.name, price: it.price, qty: it.qty})),
+      total,
+      status: 'new',
+      createdAt: new Date().toISOString(),
+    };
+
+    if (_db) {
+      try {
+        const ref = await addDoc(collection(_db, 'orders'), orderData);
+        showToast(`✅ Order #${ref.id.slice(-6).toUpperCase()} placed! ₹${total}`, 'success');
+      } catch(e) {
+        showToast(`Order saved locally. (Firebase error: ${e.message})`, 'info');
+      }
+    } else {
+      showToast(`Order placed! Total: ₹${total} (Connect Firebase to save)`, 'info');
+    }
+
+    cart = {};
+    updateCart();
+    toggleCart();
+  });
+};
+
+// ═══ BOOKINGS ═══
+window.bookEquipment = function(name, price) {
+  requireProfile(async profile => {
+    const bookingData = {
+      ...profile,
+      equipmentName: name,
+      pricePerDay: price || 0,
+      status: 'pending',
+      createdAt: new Date().toISOString(),
+    };
+
+    const booking = {name, date: new Date().toLocaleDateString('en-IN'), id: Date.now(), price};
+    bookings.push(booking);
+    const badge = document.getElementById('bookings-count');
+    badge.textContent = bookings.length;
+    badge.style.display = 'flex';
+    updateBookingsUI();
+
+    if (_db) {
+      try {
+        const ref = await addDoc(collection(_db, 'bookings'), bookingData);
+        showToast(`${name} booked! Ref: #${ref.id.slice(-6).toUpperCase()}`, 'success');
+      } catch(e) {
+        showToast(`Booking saved locally. (Firebase error: ${e.message})`, 'info');
+      }
+    } else {
+      showToast(`${name} booked! (Connect Firebase to save)`, 'info');
+    }
+  });
+};
+
+function updateBookingsUI() {
+  const body = document.getElementById('bookings-body');
+  if (!bookings.length) {
+    body.innerHTML = `<p style="text-align:center;color:var(--text-light);padding:20px 0;">No active bookings</p>`;
+    return;
+  }
+  body.innerHTML = bookings.map(b => `
+    <div class="booking-item">
+      <div class="booking-icon">🚜</div>
+      <div>
+        <div class="booking-name">${b.name}</div>
+        <div class="booking-date">Booked on ${b.date}${b.price ? ' · ₹'+b.price+'/day' : ''}</div>
+      </div>
+    </div>`).join('');
+}
+
+// ═══ SCHEMES ═══
+window.applyScheme = function(name) {
+  requireProfile(async profile => {
+    const appData = {
+      ...profile,
+      schemeName: name,
+      status: 'submitted',
+      createdAt: new Date().toISOString(),
+    };
+
+    if (_db) {
+      try {
+        const ref = await addDoc(collection(_db, 'schemeApplications'), appData);
+        showToast(`Application for "${name}" submitted! Ref: #${ref.id.slice(-6).toUpperCase()}`, 'success');
+      } catch(e) {
+        showToast(`Application sent! (Firebase error: ${e.message})`, 'info');
+      }
+    } else {
+      showToast(`Application for "${name}" submitted! (Connect Firebase to save)`, 'info');
+    }
+  });
+};
+
+// ═══ MODAL TOGGLES ═══
+window.toggleVoice = function() { document.getElementById('voice-modal').classList.toggle('open'); };
+window.toggleCart = function() { document.getElementById('cart-modal').classList.toggle('open'); };
+window.toggleBookings = function() { document.getElementById('bookings-modal').classList.toggle('open'); };
+
+document.querySelectorAll('.modal-backdrop').forEach(m => {
+  m.addEventListener('click', e => { if(e.target === m) m.classList.remove('open'); });
+});
+
+// ═══ VOICE COMMANDS ═══
+window.voiceCmd = function(cmd) {
+  document.getElementById('voice-transcript').textContent = cmd;
+  if (cmd.includes('alerts')) alertFarm();
+  if (cmd.includes('schemes')) document.getElementById('schemes').scrollIntoView({behavior:'smooth'});
+  if (cmd.includes('equipment')) document.getElementById('equipment').scrollIntoView({behavior:'smooth'});
+  if (cmd.includes('cart')) { toggleVoice(); toggleCart(); }
+  showToast('Command: ' + cmd, 'info');
+};
+
+// ═══ SEARCH ═══
+const searchData = [
+  {name:'Spade Set', desc:'Small digging tools', type:'equipment', cat:'small', id:'eq1'},
+  {name:'Sickle & Knife', desc:'Harvesting tools', type:'equipment', cat:'small', id:'eq2'},
+  {name:'Tiller Machine', desc:'Soil preparation', type:'equipment', cat:'medium', id:'eq3'},
+  {name:'Sprayer Machine', desc:'Pesticide spraying', type:'equipment', cat:'medium', id:'eq4'},
+  {name:'Tractor', desc:'Multi-purpose farming', type:'equipment', cat:'large', id:'eq5'},
+  {name:'Combine Harvester', desc:'Automated harvesting', type:'equipment', cat:'large', id:'eq6'},
+  {name:'Neem Oil', desc:'Organic pesticide', type:'product', price:350, id:'prod1'},
+  {name:'Chemical Pesticide', desc:'Strong pest control', type:'product', price:450, id:'prod2'},
+  {name:'High Yield Rice Seeds', desc:'Premium seeds', type:'product', price:450, id:'prod4'},
+  {name:'Wheat Seeds', desc:'Disease resistant', type:'product', price:380, id:'prod5'},
+  {name:'Urea Fertilizer', desc:'Nitrogen enriched', type:'product', price:380, id:'prod7'},
+  {name:'Organic Compost', desc:'Pure natural humus', type:'product', price:320, id:'prod9'},
+];
+
+window.searchItems = function() {
+  const q = document.getElementById('search-input').value.trim().toLowerCase();
+  const box = document.getElementById('search-results');
+  if (!q) { box.style.display = 'none'; return; }
+  const results = searchData.filter(r => r.name.toLowerCase().includes(q) || r.desc.toLowerCase().includes(q));
+  if (!results.length) { box.innerHTML = `<div style="padding:16px;text-align:center;color:var(--text-light);font-size:13px;">No results found</div>`; box.style.display = 'block'; return; }
+  box.innerHTML = results.map(r => `
+    <div class="search-result-item" onclick="goTo('${r.id}')">
+      <div class="sri-icon">${r.type === 'equipment' ? '🚜' : '📦'}</div>
+      <div><div class="sri-name">${r.name}</div><div class="sri-desc">${r.desc}</div></div>
+      <div class="sri-badge">${r.type === 'equipment' ? r.cat : '₹'+r.price}</div>
+    </div>`).join('');
+  box.style.display = 'block';
+};
+
+window.goTo = function(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({behavior:'smooth', block:'center'});
+    el.style.outline = '2px solid var(--leaf)';
+    setTimeout(() => el.style.outline = '', 2000);
+  }
+  document.getElementById('search-results').style.display = 'none';
+  document.getElementById('search-input').value = '';
+};
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('.search-box')) document.getElementById('search-results').style.display = 'none';
+});
+
+// ═══ LANGUAGE ═══
+const langs = {
+  en: { greeting: 'Good Farming!' },
+  hi: { greeting: 'खेती शुभ हो!' },
+  mr: { greeting: 'शेती सुखद असो!' },
+  ta: { greeting: 'வேளாண்மை வளமாகட்டும்!' }
+};
+
+window.changeLanguage = function(lang) {
+  currentLang = lang;
+  showToast(langs[lang].greeting, 'info');
+  applyVoiceUILang(lang);
+};
+
+// ═══════════════════════════════════════════════════════
+//  FEATURE 5 — AI VOICE ASSISTANT
+// ═══════════════════════════════════════════════════════
+
+const VOICE_LANG = {
+  en: {
+    heroTitle: 'Ask your AI Farming Assistant',
+    heroDesc: 'Ask about weather, fertilizers, pests, harvest timing, soil health — in <strong style="color:var(--wheat)">Marathi, Hindi, Tamil</strong> or English. AI answers and speaks back!',
+    micLabel: 'Press & Speak',
+    micListening: '🔴 Listening...',
+    placeholder: 'Type your question and press Enter...',
+    sendBtn: 'Send ➤',
+    youLabel: '👤 You', aiLabel: '🤖 AI Assistant',
+    qLabel: 'You asked:',
+    qs: ['Will it rain tomorrow?', 'When to fertilize wheat?', "Today's temperature?", 'Pest attack — what to do?', 'When to harvest soybean?']
+  },
+  hi: {
+    heroTitle: 'AI किसान सहायक से बात करें',
+    heroDesc: 'मौसम, खाद, कीड़े, कटाई, मिट्टी — हिंदी में पूछें। AI तुरंत जवाब देगा।',
+    micLabel: 'दबाएं और बोलें',
+    micListening: '🔴 सुन रहा हूं...',
+    placeholder: 'सवाल टाइप करें और Enter दबाएं...',
+    sendBtn: 'भेजें ➤',
+    youLabel: '👤 आप', aiLabel: '🤖 AI सहायक',
+    qLabel: 'आपने पूछा:',
+    qs: ['कल बारिश होगी क्या?', 'गेहूं में खाद कब डालें?', 'आज का तापमान?', 'फसल में कीड़ा लगे तो?', 'सोयाबीन की कटाई कब?']
+  },
+  mr: {
+    heroTitle: 'AI शेतकरी सहाय्यकाशी बोला',
+    heroDesc: 'हवामान, खते, कीड, काढणी, माती — मराठीत विचारा. AI लगेच उत्तर देईल!',
+    micLabel: 'दाबा आणि बोला',
+    micListening: '🔴 ऐकतोय...',
+    placeholder: 'प्रश्न टाइप करा आणि Enter दाबा...',
+    sendBtn: 'पाठवा ➤',
+    youLabel: '👤 तुम्ही', aiLabel: '🤖 AI सहाय्यक',
+    qLabel: 'तुम्ही विचारलेले:',
+    qs: ['उद्या पाऊस येईल का?', 'गव्हाला खत कधी द्यावे?', 'आजचे तापमान किती?', 'कीड आली तर काय करावे?', 'सोयाबीनची काढणी कधी?']
+  },
+  ta: {
+    heroTitle: 'AI விவசாய உதவியாளரிடம் பேசுங்கள்',
+    heroDesc: 'வானிலை, உரம், பூச்சி, அறுவடை, மண் — தமிழில் கேளுங்கள். AI உடனே பதில் சொல்லும்!',
+    micLabel: 'அழுத்தி பேசுங்கள்',
+    micListening: '🔴 கேட்கிறேன்...',
+    placeholder: 'கேள்வி தட்டச்சு செய்து Enter அழுத்துங்கள்...',
+    sendBtn: 'அனுப்பு ➤',
+    youLabel: '👤 நீங்கள்', aiLabel: '🤖 AI உதவியாளர்',
+    qLabel: 'நீங்கள் கேட்டது:',
+    qs: ['நாளை மழை வருமா?', 'கோதுமைக்கு எரு எப்போது?', 'இன்றைய வெப்பநிலை?', 'பூச்சி தாக்குதல் — என்ன செய்வது?', 'சோயாபீன் அறுவடை எப்போது?']
+  }
+};
+
+const AI_KB = {
+  rain:        { en:'☁️ 70% chance of light rain in Pune tomorrow (9am–3pm). Avoid fertilizer spray. Ensure field drainage is clear.', hi:'☁️ पुणे में कल हल्की बारिश की 70% संभावना है (सुबह 9–दोपहर 3 बजे)। आज उर्वरक छिड़काव न करें। खेत की नाली साफ रखें।', mr:'☁️ Pune मध्ये उद्या हलका पाऊस होण्याची ७०% शक्यता आहे (सकाळी ९ ते दुपारी ३). आज खत फवारणी करू नका. शेताचा निचरा तपासा.', ta:'☁️ புணேயில் நாளை இலேசான மழை 70% வாய்ப்பு (காலை 9–மதியம் 3). இன்று உர தெளிப்பு வேண்டாம்.' },
+  fertilizer:  { en:'🌱 Apply DAP at wheat sowing, then urea after 25–30 days. Soil pH should be 6.5–7.5. Nitrogen is currently low — prioritize urea.', hi:'🌱 गेहूं बुवाई के समय DAP, फिर 25–30 दिन बाद यूरिया दें। मिट्टी pH 6.5–7.5 होनी चाहिए। नाइट्रोजन कम है — यूरिया जल्दी दें।', mr:'🌱 गव्हाच्या पेरणीवेळी DAP आणि २५–३० दिवसांनी युरिया द्या. माती pH ६.५–७.५ असावे. नायट्रोजन कमी आहे — युरिया लवकर द्या.', ta:'🌱 கோதுமை விதைப்பில் DAP, பின் 25–30 நாளில் யூரியா. மண் pH 6.5–7.5. நைட்ரஜன் குறைவு — யூரியா முன்னுரிமை.' },
+  temperature: { en:'🌡️ Pune today: Max 32°C, Min 22°C. High heat — water crops early morning. Avoid field work between 12pm–3pm.', hi:'🌡️ आज पुणे: अधिकतम 32°C, न्यूनतम 22°C। तेज गर्मी — सुबह जल्दी सिंचाई करें। दोपहर 12–3 बजे खेत काम से बचें।', mr:'🌡️ आज Pune: कमाल ३२°C, किमान २२°C. उष्णता — सकाळी लवकर पाणी द्या. दुपारी १२–३ शेतात काम टाळा.', ta:'🌡️ இன்று புணே: அதிகபட்சம் 32°C, குறைந்தபட்சம் 22°C. அதிகாலையில் நீர் கொடுங்கள்.' },
+  pest:        { en:'🐛 Pest attack: First spray Neem Oil (3ml/litre water). Chemical option: Chlorpyrifos. Results visible in 7 days. Contact local agriculture officer.', hi:'🐛 कीड़े के लिए: पहले नीम तेल (3ml/लीटर पानी) छिड़कें। रासायनिक: Chlorpyrifos। 7 दिनों में असर। कृषि अधिकारी से संपर्क करें।', mr:'🐛 कीडांसाठी: आधी निम तेल (3ml/लीटर पाणी) फवारा. रासायनिक: Chlorpyrifos. ७ दिवसांत फरक. कृषी अधिकाऱ्याशी संपर्क करा.', ta:'🐛 பூச்சி தாக்கல்: வேப்ப எண்ணெய் (3ml/லீட்டர்) தெளிக்கவும். இரசாயனம்: Chlorpyrifos. 7 நாளில் மாற்றம்.' },
+  harvest:     { en:'🌾 Harvest soybean when plants turn yellow, 90–100 days after sowing. Harvest immediately when pods dry to prevent shedding.', hi:'🌾 सोयाबीन कटाई: पौधे पीले होने पर — बुवाई के 90–100 दिन बाद। फलियां सूखते ही तुरंत काटें, दाने गिरते हैं।', mr:'🌾 सोयाबीन काढणी: पीक पिवळे होताच — पेरणीनंतर ९०–१०० दिवसांनी. शेंगा वाळल्यावर लगेच काढणी करा.', ta:'🌾 சோயாபீன் அறுவடை: செடிகள் மஞ்சளாகும்போது — 90–100 நாட்களில். காய்கள் உலர்ந்தவுடன் உடனே அறுவடை.' },
+  soil:        { en:'🧪 Current soil: moisture 45%, pH 6.8 (ideal). Nitrogen is low — add urea fertilizer soon. Next irrigation in 2 days.', hi:'🧪 मिट्टी: नमी 45%, pH 6.8 (अच्छा)। नाइट्रोजन कम — यूरिया जल्दी डालें। 2 दिन में सिंचाई करें।', mr:'🧪 माती: आर्द्रता ४५%, pH ६.८ (चांगले). नायट्रोजन कमी — लवकर युरिया द्या. २ दिवसांनी सिंचन.', ta:'🧪 மண்: ஈரப்பதம் 45%, pH 6.8 (நல்லது). நைட்ரஜன் குறைவு — யூரியா இடுங்கள். 2 நாளில் நீர்ப்பாசனம்.' },
+  scheme:      { en:'🏛️ You are eligible for PM-KISAN (₹6,000/year), PM Fasal Beema (crop insurance), and Kisan Credit Card. Check the Schemes section above!', hi:'🏛️ आप PM-KISAN (₹6,000/साल), PM फसल बीमा, किसान क्रेडिट कार्ड के लिए पात्र हैं। ऊपर Schemes section देखें!', mr:'🏛️ तुम्ही PM-KISAN (₹6,000/वर्ष), PM फसल बीमा, किसान क्रेडिट कार्ड साठी पात्र आहात. वरील Schemes विभाग पहा!', ta:'🏛️ PM-KISAN (₹6,000/ஆண்டு), PM பயிர் காப்பீடு, கிசான் கடன் அட்டை — மேலே உள்ள Schemes பிரிவை பாருங்கள்!' },
+  default:     { en:"🤖 I can help with: weather forecasts, fertilizer timing, pest control, harvest, soil analysis, and government schemes. Please ask more specifically!", hi:'🤖 मैं इनमें मदद कर सकता हूं: मौसम, खाद समय, कीट नियंत्रण, कटाई, मिट्टी विश्लेषण, सरकारी योजनाएं। स्पष्ट रूप से पूछें!', mr:'🤖 मी यात मदत करू शकतो: हवामान, खत वेळ, कीड नियंत्रण, काढणी, माती विश्लेषण, सरकारी योजना. स्पष्टपणे विचारा!', ta:'🤖 நான் உதவலாம்: வானிலை, உர நேரம், பூச்சி கட்டுப்பாடு, அறுவடை, மண் ஆய்வு, அரசு திட்டங்கள்.' }
+};
+
+function getAIKBAnswer(q) {
+  const qu = q.toLowerCase();
+  if (/rain|barish|paus|baarish|மழை|पाऊस|बारिश/.test(qu)) return AI_KB.rain[currentLang];
+  if (/fertil|khad|khat|खाद|खत|urea|dap|உர|khaat/.test(qu)) return AI_KB.fertilizer[currentLang];
+  if (/temp|tapman|तापमान|weather|garm|heat|வெப்ப|hot/.test(qu)) return AI_KB.temperature[currentLang];
+  if (/pest|kida|कीड|कीड़|பூச்சி|insect|bug|aphid/.test(qu)) return AI_KB.pest[currentLang];
+  if (/harvest|katai|काढणी|கட்டு|kati|soya|சோயா|அறுவடை|wheat|गहू/.test(qu)) return AI_KB.harvest[currentLang];
+  if (/soil|mati|माती|மண்|moisture|ph|nitrogen|nayan/.test(qu)) return AI_KB.soil[currentLang];
+  if (/scheme|yojana|kisan|subsid|योजना|அரசு/.test(qu)) return AI_KB.scheme[currentLang];
+  return AI_KB.default[currentLang];
+}
+
+function applyVoiceUILang(lang) {
+  const t = VOICE_LANG[lang] || VOICE_LANG.en;
+  const ht = document.getElementById('voice-hero-title');
+  const hd = document.getElementById('voice-hero-desc');
+  const ml = document.getElementById('ai-mic-label');
+  const ti = document.getElementById('ai-text-input');
+  const sb = document.getElementById('ai-send-btn');
+  if (ht) ht.textContent = t.heroTitle;
+  if (hd) hd.innerHTML = t.heroDesc;
+  if (ml) ml.textContent = t.micLabel;
+  if (ti) ti.placeholder = t.placeholder;
+  if (sb) sb.textContent = t.sendBtn;
+  // Render quick questions
+  const qc = document.getElementById('ai-quick-qs');
+  if (qc) {
+    qc.innerHTML = '';
+    t.qs.forEach(q => {
+      const b = document.createElement('button');
+      b.className = 'quick-q-btn'; b.textContent = q;
+      b.onclick = () => { document.getElementById('ai-text-input').value = q; submitAIQuestion(); };
+      qc.appendChild(b);
+    });
+  }
+}
+
+let _aiIsListening = false;
+let _aiRecognition = null;
+
+window.toggleAIMic = function() {
+  if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+    showToast('⚠️ Voice recognition not supported. Use text input below!', 'info');
+    return;
+  }
+  if (_aiIsListening) { _aiRecognition && _aiRecognition.stop(); return; }
+
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  _aiRecognition = new SR();
+  const lmap = { en:'en-IN', hi:'hi-IN', mr:'mr-IN', ta:'ta-IN' };
+  _aiRecognition.lang = lmap[currentLang] || 'en-IN';
+  _aiRecognition.continuous = false;
+  _aiRecognition.interimResults = false;
+
+  _aiRecognition.onstart = () => {
+    _aiIsListening = true;
+    const btn = document.getElementById('ai-mic-btn');
+    const lbl = document.getElementById('ai-mic-label');
+    if (btn) { btn.classList.add('listening'); btn.textContent = '⏹️'; }
+    if (lbl) lbl.textContent = VOICE_LANG[currentLang]?.micListening || '🔴 Listening...';
+  };
+
+  _aiRecognition.onresult = e => {
+    const transcript = e.results[0][0].transcript;
+    document.getElementById('ai-text-input').value = transcript;
+    submitAIQuestion(transcript);
+  };
+
+  _aiRecognition.onerror = () => {
+    showToast('⚠️ Could not hear clearly. Try again!', 'info');
+    _stopAIMic();
+  };
+
+  _aiRecognition.onend = _stopAIMic;
+  _aiRecognition.start();
+};
+
+function _stopAIMic() {
+  _aiIsListening = false;
+  const btn = document.getElementById('ai-mic-btn');
+  const lbl = document.getElementById('ai-mic-label');
+  if (btn) { btn.classList.remove('listening'); btn.textContent = '🎤'; }
+  if (lbl) lbl.textContent = VOICE_LANG[currentLang]?.micLabel || 'Press & Speak';
+}
+
+window.submitAIQuestion = function(override) {
+  const input = document.getElementById('ai-text-input');
+  const q = override || input.value.trim();
+  if (!q) { showToast('Please type a question!', 'info'); return; }
+  input.value = '';
+
+  const t = VOICE_LANG[currentLang] || VOICE_LANG.en;
+
+  // Show in answer bubble
+  const bubble = document.getElementById('ai-answer-bubble');
+  const ql = document.getElementById('vab-q-label');
+  const qt = document.getElementById('vab-q-text');
+  const at = document.getElementById('vab-a-text');
+  if (ql) ql.textContent = t.qLabel;
+  if (qt) qt.textContent = q;
+  if (at) at.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+  if (bubble) bubble.classList.add('show');
+
+  // Add to conversation history
+  const hist = document.getElementById('ai-qa-history');
+  if (hist && hist.querySelector('.t-empty')) hist.innerHTML = '';
+
+  const uid = 'ai_' + Date.now();
+  if (hist) {
+    hist.insertAdjacentHTML('beforeend', `
+      <div class="qa-entry user-entry">
+        <div class="qa-entry-label">${t.youLabel}</div>
+        <div>${q}</div>
+      </div>
+      <div class="qa-entry bot-entry" id="${uid}">
+        <div class="qa-entry-label">${t.aiLabel}</div>
+        <div><div class="typing-dots"><span></span><span></span><span></span></div></div>
+      </div>
+    `);
+    hist.scrollTop = hist.scrollHeight;
+  }
+
+  setTimeout(() => {
+    const answer = getAIKBAnswer(q);
+    if (at) at.textContent = answer;
+    const botEl = document.getElementById(uid);
+    if (botEl) {
+      botEl.querySelector('div:last-child').textContent = answer;
+    }
+    if (hist) hist.scrollTop = hist.scrollHeight;
+
+    // Text-to-speech
+    if ('speechSynthesis' in window) {
+      const lmap = { en:'en-IN', hi:'hi-IN', mr:'mr-IN', ta:'ta-IN' };
+      const u = new SpeechSynthesisUtterance(answer);
+      u.lang = lmap[currentLang] || 'en-IN';
+      u.rate = 0.88;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+    }
+  }, 1100);
+};
+
+// Also hook voice search button to the new AI
+window.toggleSearchVoice = function() { window.toggleAIMic(); };
+
+// Init voice UI
+window.addEventListener('load', () => {
+  applyVoiceUILang(currentLang || 'en');
+  document.getElementById('te-date').value = new Date().toISOString().split('T')[0];
+  renderTrackerStats();
+  renderTrackerEntries();
+});
+
+// ═══════════════════════════════════════════════════════
+//  FEATURE 6 — FARM EXPENSE & PROFIT TRACKER
+// ═══════════════════════════════════════════════════════
+let trackerEntries = JSON.parse(localStorage.getItem('farmer_tracker_v1') || '[]');
+
+function saveTracker() {
+  localStorage.setItem('farmer_tracker_v1', JSON.stringify(trackerEntries));
+}
+
+window.showTrackerTab = function(tab, btn) {
+  document.querySelectorAll('.t-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.t-tab-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('ttab-' + tab).classList.add('active');
+  if (tab === 'chart') renderTrackerChart();
+  if (tab === 'report') generateTrackerReport();
+};
+
+window.addTrackerEntry = function() {
+  const date = document.getElementById('te-date').value || new Date().toISOString().split('T')[0];
+  const type = document.getElementById('te-type').value;
+  const cat  = document.getElementById('te-cat').value;
+  const amt  = parseFloat(document.getElementById('te-amt').value);
+  const note = document.getElementById('te-note').value.trim();
+  if (!amt || amt <= 0) { showToast('Enter a valid amount!', 'error'); return; }
+  trackerEntries.push({ id: Date.now(), date, type, cat, amt, note });
+  saveTracker();
+  renderTrackerStats();
+  renderTrackerEntries();
+  document.getElementById('te-amt').value = '';
+  document.getElementById('te-note').value = '';
+  showToast('✅ Entry added to tracker!', 'success');
+};
+
+window.deleteTrackerEntry = function(id) {
+  trackerEntries = trackerEntries.filter(e => e.id !== id);
+  saveTracker();
+  renderTrackerStats();
+  renderTrackerEntries();
+  showToast('Entry deleted', 'info');
+};
+
+function renderTrackerStats() {
+  const inc = trackerEntries.filter(e => e.type === 'income').reduce((s,e) => s + e.amt, 0);
+  const exp = trackerEntries.filter(e => e.type === 'expense').reduce((s,e) => s + e.amt, 0);
+  const net = inc - exp;
+  const fmt = v => '₹' + Math.abs(v).toLocaleString('en-IN');
+
+  const si = document.getElementById('ts-income');
+  const se = document.getElementById('ts-expense');
+  const sp = document.getElementById('ts-profit');
+  const sr = document.getElementById('ts-predict');
+
+  if (si) si.textContent = fmt(inc);
+  if (se) se.textContent = fmt(exp);
+  if (sp) {
+    sp.textContent = (net < 0 ? '-' : '') + fmt(net);
+    sp.style.color = net >= 0 ? '#1d4ed8' : '#ef4444';
+  }
+  if (sr) {
+    sr.textContent = trackerEntries.length >= 3
+      ? (net >= 0 ? '₹' : '-₹') + Math.abs(Math.round(net * 1.12)).toLocaleString('en-IN')
+      : '—';
+  }
+}
+
+function renderTrackerEntries() {
+  const tbody = document.getElementById('t-entries-body');
+  const table = document.getElementById('t-entries-table');
+  const noMsg = document.getElementById('t-no-entries');
+  if (!tbody) return;
+  if (!trackerEntries.length) {
+    if (table) table.style.display = 'none';
+    if (noMsg) noMsg.style.display = 'block';
+    return;
+  }
+  if (noMsg) noMsg.style.display = 'none';
+  if (table) table.style.display = 'table';
+  tbody.innerHTML = [...trackerEntries].reverse().map(e => `
+    <tr>
+      <td>${e.date}</td>
+      <td><span class="t-badge ${e.type}">${e.type === 'income' ? '💰 Income' : '💸 Expense'}</span></td>
+      <td>${e.cat}</td>
+      <td>${e.note || '—'}</td>
+      <td style="font-weight:600;color:${e.type === 'income' ? 'var(--leaf)' : '#ef4444'}">
+        ${e.type === 'income' ? '+' : '-'}₹${e.amt.toLocaleString('en-IN')}
+      </td>
+      <td><button class="t-del-btn" onclick="deleteTrackerEntry(${e.id})">🗑️</button></td>
+    </tr>
+  `).join('');
+}
+
+function renderTrackerChart() {
+  const wrap = document.getElementById('t-bar-chart-wrap');
+  if (!wrap) return;
+  if (!trackerEntries.length) {
+    wrap.innerHTML = '<div class="t-empty"><span class="t-empty-icon">📊</span><p>Add entries to see chart</p></div>';
+    return;
+  }
+  // Group by month
+  const months = {};
+  trackerEntries.forEach(e => {
+    const m = e.date.substring(0, 7);
+    if (!months[m]) months[m] = { income: 0, expense: 0 };
+    months[m][e.type] += e.amt;
+  });
+  const keys = Object.keys(months).sort();
+  const maxVal = Math.max(...keys.map(k => Math.max(months[k].income, months[k].expense)), 1);
+
+  wrap.innerHTML = `
+    <div class="bar-chart-wrap" id="t-bc"></div>
+    <div class="chart-legend-row">
+      <div class="cl-item"><div class="cl-dot" style="background:var(--sprout)"></div>Income</div>
+      <div class="cl-item"><div class="cl-dot" style="background:#fca5a5"></div>Expense</div>
+    </div>
+  `;
+  const bc = document.getElementById('t-bc');
+  keys.forEach(k => {
+    const ih = Math.round((months[k].income / maxVal) * 148);
+    const eh = Math.round((months[k].expense / maxVal) * 148);
+    const lbl = k.substring(5);
+    bc.innerHTML += `
+      <div class="bc-col">
+        <div class="bc-value">₹${Math.round(months[k].income/1000)}k</div>
+        <div class="bc-bar income-bar" style="height:${ih}px"></div>
+        <div class="bc-label">${lbl}</div>
+      </div>
+      <div class="bc-col">
+        <div class="bc-value">₹${Math.round(months[k].expense/1000)}k</div>
+        <div class="bc-bar expense-bar" style="height:${eh}px"></div>
+        <div class="bc-label">${lbl}</div>
+      </div>
+    `;
+  });
+
+  // Category breakdown
+  const catWrap = document.getElementById('t-cat-breakdown');
+  if (!catWrap) return;
+  const cats = {};
+  trackerEntries.filter(e => e.type === 'expense').forEach(e => cats[e.cat] = (cats[e.cat] || 0) + e.amt);
+  const totalExp = Object.values(cats).reduce((a,b) => a+b, 0);
+  if (!Object.keys(cats).length) {
+    catWrap.innerHTML = '<div class="t-empty"><span class="t-empty-icon">📦</span><p>No expense entries</p></div>';
+    return;
+  }
+  catWrap.innerHTML = Object.entries(cats).sort((a,b) => b[1]-a[1]).map(([cat, amt]) => {
+    const pct = Math.round((amt/totalExp)*100);
+    return `
+      <div class="cat-row">
+        <div class="cat-row-meta"><span>${cat}</span><strong>₹${amt.toLocaleString('en-IN')} (${pct}%)</strong></div>
+        <div class="cat-bar-outer"><div class="cat-bar-fill" style="width:${pct}%"></div></div>
+      </div>
+    `;
+  }).join('');
+}
+
+window.generateTrackerReport = function() {
+  const wrap = document.getElementById('t-ai-report');
+  if (!wrap) return;
+  if (!trackerEntries.length) {
+    wrap.innerHTML = '<div class="t-empty"><span class="t-empty-icon">🤖</span><p>Add entries to generate AI report</p></div>';
+    return;
+  }
+  const inc = trackerEntries.filter(e => e.type === 'income').reduce((s,e) => s+e.amt, 0);
+  const exp = trackerEntries.filter(e => e.type === 'expense').reduce((s,e) => s+e.amt, 0);
+  const net = inc - exp;
+  const margin = inc > 0 ? Math.round((net/inc)*100) : 0;
+  const predicted = trackerEntries.length >= 3 ? Math.round(net * 1.12) : null;
+
+  const cats = {};
+  trackerEntries.filter(e => e.type === 'expense').forEach(e => cats[e.cat] = (cats[e.cat]||0)+e.amt);
+  const topCat = Object.entries(cats).sort((a,b) => b[1]-a[1])[0];
+
+  const lines = [];
+  if (net >= 0)
+    lines.push({ d:'✅', t:`Net profit this period: <strong>₹${net.toLocaleString('en-IN')}</strong> — ${margin}% margin. Great work!` });
+  else
+    lines.push({ d:'⚠️', t:`Net loss this period: <strong>₹${Math.abs(net).toLocaleString('en-IN')}</strong>. Consider reducing input costs or increasing yield.` });
+
+  lines.push({ d:'💰', t:`Total income: <strong>₹${inc.toLocaleString('en-IN')}</strong> &nbsp;|&nbsp; Total expense: <strong>₹${exp.toLocaleString('en-IN')}</strong>` });
+  if (topCat) lines.push({ d:'📦', t:`Highest expense category: <strong>${topCat[0]}</strong> — ₹${topCat[1].toLocaleString('en-IN')}` });
+  if (predicted !== null) lines.push({ d:'🔮', t:`AI forecast next month: <strong>${predicted >= 0 ? '₹'+predicted.toLocaleString('en-IN')+' profit' : '-₹'+Math.abs(predicted).toLocaleString('en-IN')+' loss'}</strong>` });
+  if (margin < 20 && inc > 0) lines.push({ d:'💡', t:'Tip: Low profit margin. Explore Govt. Schemes (PM-KISAN, subsidies) to reduce input costs.' });
+  else if (margin >= 40) lines.push({ d:'🌟', t:'Excellent profit margin! Consider reinvesting in high-quality seeds for next season.' });
+  lines.push({ d:'📅', t:`Report generated: <strong>${new Date().toLocaleDateString('en-IN')}</strong>` });
+
+  wrap.innerHTML = `
+    <div class="ai-report-card">
+      <div class="air-title">🤖 AI Farm Performance Report</div>
+      ${lines.map(l => `<div class="air-line"><span class="air-dot">${l.d}</span><div>${l.t}</div></div>`).join('')}
+      <div style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(196,129,58,0.1)">
+        <div class="dash-card-title">Profit Margin</div>
+        <div class="profit-meter-outer">
+          <div class="profit-meter-fill" style="width:${Math.max(Math.min(Math.abs(margin),100),4)}%;background:${margin>=0?'linear-gradient(90deg,var(--leaf),var(--sprout))':'linear-gradient(90deg,#ef4444,#fca5a5)'}">
+            ${margin}%
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+};
+</script>
+
+</body>
+</html>
